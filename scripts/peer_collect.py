@@ -80,8 +80,8 @@ def main():
     doc["companies"] = COMPANIES
     seen = {r["id"] for r in doc["reports"]}
     added, errors = 0, 0
-    for c in COMPANIES:
-        for page in range(1, PAGES + 1):
+    for c in COMPANIES[:1] if PAGES == 0 else COMPANIES:
+        for page in range(1, max(PAGES, 1) + 1):
             try:
                 rows = parse_list(get(f"{BASE}company_list.naver?searchType=itemCode&itemCode={c['code']}&page={page}"))
             except Exception as e:
@@ -89,8 +89,15 @@ def main():
             print(f"{c['co']} p{page}: {len(rows)} rows")
             if not rows and page == 1:   # 구조 변경 진단용
                 h = get(f"{BASE}company_list.naver?searchType=itemCode&itemCode={c['code']}&page=1")
-                i = h.find("nid=")
-                print(f"[debug] len={len(h)} nid@{i} :: {h[max(0,i-600):i+900] if i>=0 else h[:1500]!r}")
+                print(f"[debug] len={len(h)}")
+                urls = sorted(set(re.findall(r'https?:[\\/]+[^"\'\\ <>]*(?:api|research|report)[^"\'\\ <>]*', h)))[:40]
+                print("[debug urls]", urls)
+                for kw in ("stock-research", ".pdf", "brokerName", "researchId", "reportId", "증권", "self.__next_f"):
+                    idxs = [m.start() for m in re.finditer(re.escape(kw), h)][:2]
+                    for i in idxs:
+                        print(f"[debug {kw}@{i}/{h.count(kw)}] {h[max(0,i-300):i+500]!r}")
+                if c is not COMPANIES[0]:
+                    pass
             if not rows:
                 break
             for r in rows:
