@@ -53,14 +53,14 @@ ROWS = {
 }
 
 
-def http(url, raw=False):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+def http(url, raw=False, timeout=20):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout) as r:
         b = r.read()
     return b if raw else json.loads(b.decode("utf-8"))
 
 
 def corp_codes():
-    z = zipfile.ZipFile(io.BytesIO(http(f"{API}/corpCode.xml?crtfc_key={KEY}", raw=True)))
+    z = zipfile.ZipFile(io.BytesIO(http(f"{API}/corpCode.xml?crtfc_key={KEY}", raw=True, timeout=90)))
     root = ET.fromstring(z.read(z.namelist()[0]))
     want = {c for _, c in COMPANIES}
     return {e.findtext("stock_code").strip(): e.findtext("corp_code").strip()
@@ -163,6 +163,7 @@ def main():
     if not KEY:
         print("DART_API_KEY 없음 — 저장소 Settings > Secrets and variables > Actions 에 DART_API_KEY 등록 필요"); sys.exit(1)
     codes = corp_codes()
+    print("corp_code", len(codes), "개 확인", flush=True)
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
     doc = {"updated": now.strftime("%Y-%m-%d %H:%M"), "unit": "억원", "basis": "연결(CFS) · DART 공시", "order": [c for c, _ in COMPANIES], "companies": {}}
     for co, code in COMPANIES:
@@ -170,19 +171,33 @@ def main():
         if not cc:
             print(f"[skip] {co}: corp_code 없음"); continue
 
-        def fetch(year, reprt, cc=cc):
+        stat = {"ok": 0, "none": 0, "fail": 0, "streak": 0, "codes": {}}
+
+        def fetch(year, reprt, cc=cc, stat=stat):
+            if stat["streak"] >= 3:      # 연속 실패 → 이 회사는 더 시도하지 않음(접속 차단·지연 대비)
+                return None
             q = urllib.parse.urlencode({"crtfc_key": KEY, "corp_code": cc, "bsns_year": year, "reprt_code": reprt, "fs_div": "CFS"})
+            t0 = time.time()
             try:
                 j = http(f"{API}/fnlttSinglAcntAll.json?{q}")
             except Exception as e:
-                print(f"[fail] {co} {year} {reprt}: {type(e).__name__}"); return None
+                stat["fail"] += 1; stat["streak"] += 1
+                print(f"[fail] {co} {year} {reprt}: {type(e).__name__} ({time.time()-t0:.0f}s)", flush=True); return None
             finally:
                 time.sleep(0.25)
-            return j.get("list") if j.get("status") == "000" else None
+            stat["streak"] = 0
+            st = j.get("status")
+            stat["codes"][st] = stat["codes"].get(st, 0) + 1
+            if st == "000":
+                stat["ok"] += 1; return j.get("list")
+            stat["none"] += 1
+            if st not in ("013",):       # 013 = 조회된 데이터 없음(정상). 그 외는 메시지 표시
+                print(f"[dart] {co} {year} {reprt}: status {st} {str(j.get('message'))[:60]}", flush=True)
+            return None
 
         d = build(fetch, code, now.year)
         doc["companies"][co] = d
-        print(f"{co}: {len(d['periods'])}분기 {d['periods'][:1]}~{d['periods'][-1:]} IS {len(d['IS'])} BS {len(d['BS'])} CF {len(d['CF'])}")
+        print(f"{co}: {len(d['periods'])}분기 {d['periods'][:1]}~{d['periods'][-1:]} IS {len(d['IS'])} BS {len(d['BS'])} CF {len(d['CF'])} · 호출 {stat['codes']} 실패 {stat['fail']}", flush=True)
     if not any(v["periods"] for v in doc["companies"].values()):
         print("수집 0건 — 키 또는 API 상태 확인"); sys.exit(1)
     if OUT.exists():
