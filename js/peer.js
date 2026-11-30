@@ -32,7 +32,7 @@ function _peerPrev(rep){ // 같은 종목·같은 증권사의 직전 리포트
     .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1))[0]||null;
 }
 function _peerPrevEst(rep,p){ // 추정치가 있는 직전 리포트에서 같은 기간 값
-  const list=(peerDoc.reports||[]).filter(x=>x.co===rep.co&&x.broker===rep.broker&&x.date<rep.date&&(x.est||[]).some(e=>e.p===p))
+  const list=(peerDoc.reports||[]).filter(x=>x.co===rep.co&&x.broker===rep.broker&&x.date<rep.date&&(x.est||[]).some(e=>e.p===p&&e.op!=null))
     .sort((a,b)=>a.date<b.date?1:-1);
   if(!list.length) return null;
   const e=list[0].est.find(e=>e.p===p); return e?e.op:null;
@@ -47,13 +47,16 @@ function _peerCard(r){
   }
   const meta=[r.date.slice(2),_peerEsc(r.broker),r.analyst?_peerEsc(r.analyst):null,r.rating?_peerEsc(r.rating):null].filter(Boolean).join(' · ');
   let body;
-  if(r.est&&r.est.length){
+  const estOp=(r.est||[]).filter(e=>e.op!=null);
+  if(estOp.length){
     const cons=(peerDoc.consensus||{})[r.co]||{};
-    const rows=r.est.map(e=>{
+    const rows=estOp.map(e=>{
       const pv=_peerPrevEst(r,e.p), cs=e.cons!=null?e.cons:(cons.op||{})[e.p];
       return `<tr><td style="color:var(--sub)">${_peerEsc(e.p)} ${e.k==='실제'?'실제':'추정'}</td><td style="font-weight:800">${_peerNum(e.op)}</td><td>${_peerNum(pv)}</td><td>${_peerPct(e.op,pv)}</td><td>${_peerNum(cs)}</td><td>${_peerPct(e.op,cs)}</td></tr>`;
     }).join('');
     body=`<div style="overflow-x:auto"><table><thead><tr><th>영업이익 (억원)</th><th>현재</th><th>이전</th><th>수정률</th><th>컨센</th><th>괴리율</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }else if(r.est_status==='unreadable'){
+    body='<div class="pend">추정치 읽기 불가 — 본문이 이미지로 된 리포트</div>';
   }else if(r.est_status==='na'){
     body='<div class="pend">추정치 표 없는 리포트</div>';
   }else{
