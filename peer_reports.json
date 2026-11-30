@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 11:18",
+ "updated": "2026-11-30 11:32",
  "companies": [
   {
    "co": "휴젤",
@@ -207,6 +207,36 @@
    "est_status": "pending"
   },
   {
+   "id": "d_KB20261102에이피알278470나무보다숲을보자",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-02",
+   "broker": "KB증권",
+   "analyst": "손민영",
+   "title": "나무 보다 숲을 보자",
+   "pdf": "http://rdata.kbsec.com/pdf_data/20261030083949857K.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_키움20261102에이피알278470수익성부담을덜어줄Q의반등을기다리며",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-02",
+   "broker": "키움증권",
+   "analyst": "손예빈",
+   "title": "수익성 부담을 덜어줄 Q의 반등을 기다리며",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1793570275084.pdf&makeDt=2026.11.02",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_653580",
    "co": "에이피알",
    "code": "278470",
@@ -263,6 +293,51 @@
    "est_status": "pending"
   },
   {
+   "id": "d_KB20261104AI실적속보휴젤1450202026년3분기컨퍼런스콜요약",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-11-04",
+   "broker": "KB증권",
+   "analyst": "손민영",
+   "title": "AI 실적속보: 휴젤 (145020) : 2026년 3분기 컨퍼런스콜 요약",
+   "pdf": "http://rdata.kbsec.com/pdf_data/20261104125347820K.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_신한20261105휴젤미국재정비에쉬어간실적",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-11-05",
+   "broker": "신한투자증권",
+   "analyst": "김지영",
+   "title": "; 미국 재정비에 쉬어간 실적",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=354766",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_키움20261105휴젤145020휴젤붐은온다",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-11-05",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "휴젤 붐은 온다",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1793795274672.pdf&makeDt=2026.11.05",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_653761",
    "co": "휴젤",
    "code": "145020",
@@ -289,6 +364,51 @@
    "tp": 260000,
    "est": [],
    "est_status": "pending"
+  },
+  {
+   "id": "d_KB20261112AI실적속보클래시스2141502026년3분기컨퍼런스콜요약",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-11-12",
+   "broker": "KB증권",
+   "analyst": "손민영",
+   "title": "AI 실적속보: 클래시스 (214150) : 2026년 3분기 컨퍼런스콜 요약",
+   "pdf": "http://rdata.kbsec.com/pdf_data/20261112133940433K.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_신한20261113클래시스깊어지는성장통",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-11-13",
+   "broker": "신한투자증권",
+   "analyst": "김지영",
+   "title": "; 깊어지는 성장통",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=354981",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_키움20261113클래시스214150가을이막끝났는데보릿고개",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-11-13",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "가을이 막 끝났는데 보릿고개",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1794489735228.pdf&makeDt=2026.11.13",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
   },
   {
    "id": "hk_654207",
@@ -319,6 +439,51 @@
    "est_status": "pending"
   },
   {
+   "id": "d_DS20261126미드스몰캡에이피알지금은매수기회",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-26",
+   "broker": "DS투자증권",
+   "analyst": "1439",
+   "title": "[미드스몰캡] 에이피알 - 지금은 매수 기회",
+   "pdf": null,
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_KB20261127에이피알278470에이피알브랜드501인수코멘트",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-27",
+   "broker": "KB증권",
+   "analyst": "손민영",
+   "title": "에이피알, 브랜드501 인수 코멘트",
+   "pdf": "http://rdata.kbsec.com/pdf_data/20261126171434443K.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_현대차20261127화장품에이피알브랜드501인수코멘트",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-27",
+   "broker": "현대차증권",
+   "analyst": "하희지",
+   "title": "화장품 - 에이피알, 브랜드 501 인수 코멘트",
+   "pdf": "https://www.hmsec.com/documents/research/20261127073717343_ko.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_654590",
    "co": "에이피알",
    "code": "278470",
@@ -334,7 +499,7 @@
   }
  ],
  "last_run": {
-  "added": 22,
+  "added": 11,
   "errors": 0
  }
 }
