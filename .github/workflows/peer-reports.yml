@@ -6,9 +6,9 @@ on:
   #   - cron: "7,27,47 0-10 * * 1-5"    # KST 09~19시대 (월~금)
   workflow_dispatch:
     inputs:
-      pages:
-        description: "종목당 조회 페이지 수 (백필용, 기본 1)"
-        default: "1"
+      days:
+        description: "조회 기간(일) — 백필 시 크게 (기본 14)"
+        default: "14"
 permissions:
   contents: write
 concurrency:
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: collect
-        run: python scripts/peer_collect.py "${{ github.event.inputs.pages || '1' }}"
+        run: python scripts/peer_collect.py "${{ github.event.inputs.days || '14' }}"
       - name: commit
         run: |
           if ! python -c "import json,sys; sys.exit(0 if json.load(open('peer_reports.json')).get('last_run',{}).get('added') else 1)"; then
