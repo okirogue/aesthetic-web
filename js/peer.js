@@ -73,7 +73,7 @@ function renderPeer(){
   const months=[...new Set(all.map(x=>x.date.slice(0,7)))].sort().reverse().slice(0,12);
   document.getElementById('peer-month-chips').innerHTML=months.map(m=>`<span class="filter-chip ${m===peerMonth?'on':''}" onclick="peerMonth='${m}';renderPeer()">${m.slice(2).replace('-','.')}</span>`).join('');
   const note=document.getElementById('peer-note');
-  if(note) note.textContent=`네이버 금융 리서치 자동 수집${peerDoc.updated?` · 마지막 신규 수집 ${peerDoc.updated}`:''} · 네이버 미게재 증권사·외국계는 누락`;
+  if(note) note.textContent=`한경 컨센서스 자동 수집(평일 30분 간격)${peerDoc.updated?` · 마지막 신규 수집 ${peerDoc.updated}`:''} · 한경 미제공 증권사·외국계는 누락`;
   const list=inMonth.filter(r=>peerCo==='all'||r.co===peerCo).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));
   const el=document.getElementById('peer-list');
   if(!list.length){ el.innerHTML=`<div class="na-msg">${all.length?'해당 조건의 리포트 없음':'아직 수집된 리포트가 없습니다 — 자동 수집 연결 준비 중'}</div>`; return; }
