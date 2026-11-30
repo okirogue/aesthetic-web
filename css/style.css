@@ -280,3 +280,24 @@
   .fin-tbl .neg{color:var(--down)}
   .fin-tbl .n{font-size:10px;color:var(--dim);font-weight:400;margin-left:3px}
   .peer-card .pdf.fn{color:#6b47a8;border-color:#b9a4dc}
+
+  /* ===== 피어 리포트 기업별 요약 카드 ===== */
+  .peer-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:4px 0 12px}
+  .ps-card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--radius);padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer;min-width:0}
+  .ps-card:hover{border-color:#b8c2cc}
+  .ps-card.on{background:#f6fbf2;box-shadow:0 0 0 2px var(--green) inset}
+  .ps-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ps-card .hd b{font-size:15.5px}
+  .ps-card .hd span{font-size:11px;color:var(--dim);white-space:nowrap}
+  .ps-card .tp{font-size:23px;font-weight:800;letter-spacing:-.4px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .ps-card .tp small{font-size:11px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
+  .ps-card .ln{font-size:11.5px;color:var(--sub);margin-top:2px}
+  .ps-card .ln .up{color:var(--up);font-weight:700} .ps-card .ln .down{color:var(--down);font-weight:700}
+  .ps-card table{margin-top:9px;font-size:11.5px;box-shadow:none;border:1px solid var(--line);font-variant-numeric:tabular-nums;width:100%;min-width:0;table-layout:fixed}
+  .ps-card th:first-child,.ps-card td:first-child{width:46px;white-space:nowrap}
+  .ps-card td.rg{font-size:10.5px;line-height:1.25;letter-spacing:-.2px}
+  .ps-card thead th{background:var(--panel2);color:var(--sub);padding:4px 5px;font-weight:700;text-align:right}
+  .ps-card thead th:first-child{text-align:left}
+  .ps-card tbody td{padding:4px 5px;text-align:right;color:var(--sub)}
+  .ps-card tbody td:first-child{text-align:left;font-weight:400}
+  .ps-card tbody td.b{font-weight:800;color:var(--txt);font-size:12.5px}

@@ -68,6 +68,7 @@ function _peerCard(r){
 }
 function renderPeer(){
   if(!peerDoc) return;
+  renderPeerSummary();
   const all=peerDoc.reports||[];
   const cos=(peerDoc.companies||[]).map(c=>c.co);
   const inMonth=all.filter(r=>!peerMonth||r.date.slice(0,7)===peerMonth);
@@ -82,4 +83,47 @@ function renderPeer(){
   if(!list.length){ el.innerHTML=`<div class="na-msg">${all.length?'해당 조건의 리포트 없음':'아직 수집된 리포트가 없습니다 — 자동 수집 연결 준비 중'}</div>`; return; }
   const days=[...new Set(list.map(r=>r.date))];
   el.innerHTML=days.map(d=>`<div class="peer-day">발간일 ${d.slice(2)}</div><div class="peer-grid">${list.filter(r=>r.date===d).map(_peerCard).join('')}</div>`).join('');
+}
+
+/* ── 기업별 요약 카드: 최근 3개월, 증권사당 최신 1건 기준 목표가·투자의견·영업이익 추정 평균 ── */
+function _peerBn(b){ return String(b||'').replace(/\s+/g,'').replace(/(투자증권|금융투자|증권|투자)$/,''); }
+function _peerShort(b){ return String(b||'').replace(/(투자증권|금융투자|증권)$/,''); }
+function peerSummary(co){
+  const all=(peerDoc.reports||[]).filter(r=>r.co===co).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1));
+  const cut=new Date(Date.now()-92*864e5).toISOString().slice(0,10);
+  const rs=all.filter(r=>r.date>=cut);
+  const last={}, prevTp={};
+  all.forEach(r=>{ if(!r.tp) return; const b=_peerBn(r.broker); if(last[b]&&last[b].tp!==r.tp) prevTp[b]=last[b].tp; last[b]=r; });
+  const cur=Object.entries(last).filter(([b,r])=>r.date>=cut);
+  const tps=cur.map(([b,r])=>r.tp);
+  let up=0,dn=0; cur.forEach(([b,r])=>{ if(prevTp[b]!=null){ if(r.tp>prevTp[b]) up++; else if(r.tp<prevTp[b]) dn++; } });
+  let buy=0,other=0; cur.forEach(([b,r])=>{ if(!r.rating) return; /buy|매수|outperform|비중확대/i.test(r.rating)?buy++:other++; });
+  const hi=cur.slice().sort((a,b)=>b[1].tp-a[1].tp)[0], lo=cur.slice().sort((a,b)=>a[1].tp-b[1].tp)[0];
+  // 기간별 영업이익 추정: 증권사당 최신 값
+  const byP={};
+  rs.forEach(r=>(r.est||[]).forEach(e=>{ if(e.k==='실제'||e.op==null) return; (byP[e.p]=byP[e.p]||{})[_peerBn(r.broker)]=e.op; }));
+  const stat=p=>{ const v=Object.values(byP[p]||{}); return v.length?{p,n:v.length,avg:v.reduce((s,x)=>s+x,0)/v.length,min:Math.min(...v),max:Math.max(...v)}:null; };
+  const qKey=k=>+k.slice(2)*10+ +k[0];
+  const qs=Object.keys(byP).filter(k=>/^\dQ\d{2}$/.test(k)).sort((a,b)=>qKey(a)-qKey(b));
+  const fys=Object.keys(byP).filter(k=>/^FY\d{2}$/.test(k)).sort();
+  const cols=[qs[0],fys[0],fys[1]].filter(Boolean).map(stat).filter(Boolean);
+  return {co,n:rs.length,latest:rs.length?rs[rs.length-1].date:null,tpN:tps.length,tpAvg:tps.length?tps.reduce((s,x)=>s+x,0)/tps.length:null,hi,lo,up,dn,buy,other,cols};
+}
+function renderPeerSummary(){
+  const el=document.getElementById('peer-summary'); if(!el||!peerDoc) return;
+  const cos=(peerDoc.companies||[]).map(c=>c.co);
+  el.innerHTML=cos.map(co=>{
+    const s=peerSummary(co); const col=(typeof CO_COLORS!=='undefined'&&CO_COLORS[co])||'#9aa4af';
+    const tp=s.tpN?`<div class="tp">${(s.tpAvg>=100000?Math.round(s.tpAvg/1000)*1000:Math.round(s.tpAvg/100)*100).toLocaleString()}<small>원 · 평균 목표가 ${s.tpN}곳</small></div>
+      <div class="ln">${s.tpN>1?`${s.lo[1].tp.toLocaleString()} ${_peerEsc(_peerShort(s.lo[1].broker))} ~ ${s.hi[1].tp.toLocaleString()} ${_peerEsc(_peerShort(s.hi[1].broker))}`:_peerEsc(_peerShort(s.hi[1].broker))+' 1곳'}</div>
+      <div class="ln">목표가 <span class="up">상향 ${s.up}</span> / <span class="down">하향 ${s.dn}</span> · 의견 매수 ${s.buy}${s.other?` / 그 외 ${s.other}`:''}</div>`
+      :'<div class="ln" style="margin:10px 0">최근 3개월 목표가 없음</div>';
+    const est=s.cols.length?`<table><thead><tr><th>OP 억</th>${s.cols.map(c=>`<th>${c.p}E</th>`).join('')}</tr></thead><tbody>
+      <tr><td>평균</td>${s.cols.map(c=>`<td class="b">${Math.round(c.avg).toLocaleString()}</td>`).join('')}</tr>
+      <tr><td>범위</td>${s.cols.map(c=>`<td class="rg">${c.n>1?Math.round(c.min).toLocaleString()+'~<wbr>'+Math.round(c.max).toLocaleString():'—'}</td>`).join('')}</tr>
+      <tr><td>증권사</td>${s.cols.map(c=>`<td>${c.n}곳</td>`).join('')}</tr></tbody></table>`
+      :'<div class="pend" style="margin-top:8px">수집된 추정치 없음</div>';
+    return `<div class="ps-card ${peerCo===co?'on':''}" style="border-top-color:${col}" onclick="peerCo=peerCo==='${co}'?'all':'${co}';renderPeer()" role="button" tabindex="0">
+      <div class="hd"><b>${_peerEsc(co)}</b><span>3개월 ${s.n}건${s.latest?` · 최신 ${s.latest.slice(5).replace('-','/')}`:''}</span></div>${tp}${est}</div>`;
+  }).join('');
 }
