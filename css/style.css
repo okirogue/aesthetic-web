@@ -279,3 +279,4 @@
   .fin-tbl tr.key td{font-weight:800}
   .fin-tbl .neg{color:var(--down)}
   .fin-tbl .n{font-size:10px;color:var(--dim);font-weight:400;margin-left:3px}
+  .peer-card .pdf.fn{color:#6b47a8;border-color:#b9a4dc}

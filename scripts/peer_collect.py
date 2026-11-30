@@ -42,6 +42,7 @@ def merge_direct(doc, seen, sdate, edate):
         except Exception as e:
             print(f"[direct] {name}: 실패 — {type(e).__name__}: {str(e)[:120]}"); continue
         rows = [r for r in rows if r.get("date") and sdate <= r["date"] <= edate and r.get("title")]
+        rows = [r for r in rows if "AI 실적속보" not in r["title"]]
         hit = 0
         for r in rows:
             co = next((c for c in COMPANIES if re.search(ALIASES[c["co"]], r["title"], re.I)), None)
@@ -56,6 +57,8 @@ def merge_direct(doc, seen, sdate, edate):
                 x = same[0]
                 if not x.get("analyst") and r.get("analyst"):
                     x["analyst"] = r["analyst"]
+                if not x.get("pdf") and r.get("pdf"):
+                    x["pdf"] = r["pdf"]
                 continue
             title = re.sub(r"^\s*(%s)\s*(\(\s*\d{6}\s*\))?\s*[:：\-–]?\s*" % ALIASES[co["co"]], "", r["title"], flags=re.I).strip() or r["title"]
             doc["reports"].append({"id": rid, "co": co["co"], "code": co["code"], "date": r["date"], "broker": r["broker"],
@@ -140,6 +143,17 @@ def main():
             rid = f"hk_{r['idx']}"
             if rid in seen:
                 continue
+            pdf_url = f"{HOST}/analysis/downpdf?report_idx={r['idx']}"
+            dup = [x for x in doc["reports"] if x["co"] == c["co"] and x["date"] == r["date"] and bnorm(x["broker"]) == bnorm(r["broker"]) and not x["id"].startswith("hk_")]
+            if dup:   # FnGuide·직접 수집분에 이미 있는 리포트 → 빈 칸만 채움
+                x = dup[0]
+                if not x.get("pdf"): x["pdf"] = pdf_url
+                if not x.get("tp") and r["tp"]: x["tp"] = r["tp"]
+                if not x.get("rating") and r["rating"]: x["rating"] = r["rating"]
+                x.setdefault("hk", r["idx"])
+                continue
+            if any(x.get("hk") == r["idx"] for x in doc["reports"]):
+                continue
             title = re.sub(r"^\s*%s\s*\(\s*%s\s*\)\s*" % (re.escape(c["co"]), c["code"]), "", r["title"]).strip() or r["title"]
             doc["reports"].append({"id": rid, "co": c["co"], "code": c["code"], "date": r["date"], "broker": r["broker"],
                                    "analyst": r["analyst"], "title": title,
@@ -148,8 +162,8 @@ def main():
             seen.add(rid); added += 1
         time.sleep(1.0)
     # 한경에 새로 들어온 건이 직접 수집분과 같은 리포트면 직접 수집분을 지운다(목표가·의견이 있는 쪽을 남김)
-    hk = {(x["co"], x["date"], bnorm(x["broker"])) for x in doc["reports"] if not x["id"].startswith("d_")}
-    doc["reports"] = [x for x in doc["reports"] if not (x["id"].startswith("d_") and (x["co"], x["date"], bnorm(x["broker"])) in hk and not x.get("est"))]
+    hk = {(x["co"], x["date"], bnorm(x["broker"])) for x in doc["reports"] if x["id"].startswith("hk_")}
+    doc["reports"] = [x for x in doc["reports"] if not (x["id"].startswith("d_") and (x["co"], x["date"], bnorm(x["broker"])) in hk and not x.get("est") and not x.get("fn"))]
     added += merge_direct(doc, {r["id"] for r in doc["reports"]}, sdate, edate)
     doc["reports"].sort(key=lambda r: (r["date"], r["id"]))
     doc["updated"] = now.strftime("%Y-%m-%d %H:%M")

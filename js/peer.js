@@ -60,7 +60,7 @@ function _peerCard(r){
     body='<div class="pend">추정치 추출 대기 — 다음 정리 때 채워집니다</div>';
   }
   const col=(typeof CO_COLORS!=='undefined'&&CO_COLORS[r.co])||'#9aa4af';
-  return `<article class="peer-card" style="border-top:3px solid ${col}"><div class="hd"><span class="co">${_peerEsc(r.co)}</span>${r.pdf?`<a class="pdf" href="${_peerEsc(r.pdf)}" target="_blank" rel="noopener">원문</a>`:''}<span class="ttl">${_peerEsc(r.title)}</span></div>
+  return `<article class="peer-card" style="border-top:3px solid ${col}"><div class="hd"><span class="co">${_peerEsc(r.co)}</span>${r.pdf?`<a class="pdf" href="${_peerEsc(r.pdf)}" target="_blank" rel="noopener">원문</a>`:''}${r.fn?`<a class="pdf fn" href="https://www.fnguide.com/Research/PdfViewer?rptId=${encodeURIComponent(r.fn)}" target="_blank" rel="noopener" title="FnGuide 로그인 필요">FnGuide</a>`:''}<span class="ttl">${_peerEsc(r.title)}</span></div>
     <div class="meta">${meta} · ${tp}</div>${body}</article>`;
 }
 function renderPeer(){
@@ -73,7 +73,7 @@ function renderPeer(){
   const months=[...new Set(all.map(x=>x.date.slice(0,7)))].sort().reverse().slice(0,12);
   document.getElementById('peer-month-chips').innerHTML=months.map(m=>`<span class="filter-chip ${m===peerMonth?'on':''}" onclick="peerMonth='${m}';renderPeer()">${m.slice(2).replace('-','.')}</span>`).join('');
   const note=document.getElementById('peer-note');
-  if(note) note.textContent=`한경 컨센서스 자동 수집(평일 30분 간격)${peerDoc.updated?` · 마지막 신규 수집 ${peerDoc.updated}`:''} · 한경 미제공 증권사·외국계는 누락`;
+  if(note) note.textContent=`FnGuide(매일 09시) + 한경·증권사 게시판(평일 30분 간격)${peerDoc.updated?` · 마지막 자동 수집 ${peerDoc.updated}`:''}`;
   const list=inMonth.filter(r=>peerCo==='all'||r.co===peerCo).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));
   const el=document.getElementById('peer-list');
   if(!list.length){ el.innerHTML=`<div class="na-msg">${all.length?'해당 조건의 리포트 없음':'아직 수집된 리포트가 없습니다 — 자동 수집 연결 준비 중'}</div>`; return; }
