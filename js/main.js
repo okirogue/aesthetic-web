@@ -9,6 +9,7 @@ document.querySelectorAll('.tab').forEach(t=>{
     if(t.dataset.view==='buzz')loadEU();
     if(t.dataset.view==='visitors'&&!visitorsInited){visitorsInited=true;loadVisitors();}
     if(t.dataset.view==='reports'&&!repInited){repInited=true;loadReports();}
+    if(t.dataset.view==='fin'&&!finInited){finInited=true;loadFin();}
   };
 });
 // 공시 이벤트 (봇이 events.json으로 누적 → 캘린더 연동)

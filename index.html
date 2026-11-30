@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex, nofollow" />
 <title>에스테틱 모니터링 · 재무팀</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 </head>
 <body>
 <div class="wrap">
@@ -22,6 +22,7 @@
     <button class="tab" data-view="buzz">국내외 버즈</button>
     <button class="tab" data-view="visitors">방한 외국인</button>
     <button class="tab" data-view="reports">리포트</button>
+    <button class="tab" data-view="fin">재무제표</button>
   </div>
 
   <!-- ============ DAILY NEWS ============ -->
@@ -183,6 +184,19 @@
     </div>
   </section>
 
+  <!-- ============ 재무제표 (DART 연결 · 분기) ============ -->
+  <section class="view" id="view-fin">
+    <div class="sec-h"><div class="l"><h2>재무제표 · 분기</h2></div><span class="note" id="fin-note">DART 공시 · 연결 · 억원</span></div>
+    <div class="chips" id="fin-co-chips"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px">
+      <div class="toggle" id="fin-sj"><button class="active" data-sj="IS">손익계산서</button><button data-sj="BS">재무상태표</button><button data-sj="CF">현금흐름표</button></div>
+      <div class="toggle" id="fin-range"><button data-n="8">2년</button><button data-n="12">3년</button><button class="active" data-n="20">5년</button></div>
+    </div>
+    <div class="chart-box"><div id="fin-chart-ttl" style="font-size:12px;color:var(--sub);font-weight:700;margin-bottom:6px"></div><canvas id="fin-chart"></canvas></div>
+    <div id="fin-table"><div class="na-msg">불러오는 중…</div></div>
+    <div class="unit" id="fin-foot" style="text-align:left;margin-top:8px"></div>
+  </section>
+
   <div class="seed">뉴스·주가·버즈·방한통계·리포트: 실데이터 자동/반자동 수집 — 캘린더 일부는 수기 관리</div>
 </div>
 
@@ -195,6 +209,7 @@
 <script src="js/visitors.js?v=20260727d"></script>
 <script src="js/reports.js?v=20261021a"></script>
 <script src="js/peer.js?v=20261130b"></script>
-<script src="js/main.js?v=20261130a"></script>
+<script src="js/fin.js?v=20261130a"></script>
+<script src="js/main.js?v=20261130b"></script>
 </body>
 </html>
