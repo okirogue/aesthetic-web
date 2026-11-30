@@ -76,7 +76,7 @@ function renderPeer(){
   if(note) note.textContent=`네이버 금융 리서치 자동 수집${peerDoc.updated?` · 마지막 신규 수집 ${peerDoc.updated}`:''} · 네이버 미게재 증권사·외국계는 누락`;
   const list=inMonth.filter(r=>peerCo==='all'||r.co===peerCo).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));
   const el=document.getElementById('peer-list');
-  if(!list.length){ el.innerHTML='<div class="na-msg">해당 조건의 리포트 없음</div>'; return; }
+  if(!list.length){ el.innerHTML=`<div class="na-msg">${all.length?'해당 조건의 리포트 없음':'아직 수집된 리포트가 없습니다 — 자동 수집 연결 준비 중'}</div>`; return; }
   const days=[...new Set(list.map(r=>r.date))];
   el.innerHTML=days.map(d=>`<div class="peer-day">발간일 ${d.slice(2)}</div><div class="peer-grid">${list.filter(r=>r.date===d).map(_peerCard).join('')}</div>`).join('');
 }

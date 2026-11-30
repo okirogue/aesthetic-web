@@ -5,6 +5,9 @@
 - 상세: company_read.naver?nid=<nid> 에서 목표가·투자의견
 - 추정치(est)는 여기서 채우지 않음(est_status=pending) — 별도 정리 작업이 PDF를 읽고 채움
 - 기존 항목은 건드리지 않고 신규만 추가(est를 채운 내용 보존)
+
+※ 2026-11-30 확인: 네이버 금융 리서치 목록이 클라이언트 렌더링(Next.js) 페이지로 바뀌어 HTML에 목록 표가 없음.
+  parse_list는 구 구조 기준이라 현재 0행 → 데이터 소스 확정 전까지 워크플로 예약 실행은 꺼 둠(수동 실행만).
 """
 import json, re, sys, time, html, datetime, pathlib, urllib.request
 
@@ -80,24 +83,15 @@ def main():
     doc["companies"] = COMPANIES
     seen = {r["id"] for r in doc["reports"]}
     added, errors = 0, 0
-    for c in COMPANIES[:1] if PAGES == 0 else COMPANIES:
+    for c in COMPANIES:
         for page in range(1, max(PAGES, 1) + 1):
             try:
                 rows = parse_list(get(f"{BASE}company_list.naver?searchType=itemCode&itemCode={c['code']}&page={page}"))
             except Exception as e:
                 print(f"[list fail] {c['co']} p{page}: {e}"); errors += 1; break
             print(f"{c['co']} p{page}: {len(rows)} rows")
-            if not rows and page == 1:   # 구조 변경 진단용
-                h = get(f"{BASE}company_list.naver?searchType=itemCode&itemCode={c['code']}&page=1")
-                print(f"[debug] len={len(h)}")
-                urls = sorted(set(re.findall(r'https?:[\\/]+[^"\'\\ <>]*(?:api|research|report)[^"\'\\ <>]*', h)))[:40]
-                print("[debug urls]", urls)
-                for kw in ("stock-research", ".pdf", "brokerName", "researchId", "reportId", "증권", "self.__next_f"):
-                    idxs = [m.start() for m in re.finditer(re.escape(kw), h)][:2]
-                    for i in idxs:
-                        print(f"[debug {kw}@{i}/{h.count(kw)}] {h[max(0,i-300):i+500]!r}")
-                if c is not COMPANIES[0]:
-                    pass
+            if not rows and page == 1:
+                print(f"[warn] {c['co']}: 목록 0행 — 페이지 구조 확인 필요"); errors += 1
             if not rows:
                 break
             for r in rows:
