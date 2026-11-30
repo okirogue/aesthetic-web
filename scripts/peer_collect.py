@@ -10,6 +10,8 @@
 """
 import json, re, sys, time, html, datetime, pathlib, urllib.request, urllib.parse
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "peer_reports.json"
 HOST = "https://consensus.hankyung.com"
@@ -20,6 +22,48 @@ COMPANIES = [
     {"co": "엘앤씨바이오", "code": "290650"},
     {"co": "한스바이오메드", "code": "042520"},
 ]
+# 증권사 게시판 제목에서 종목을 찾는 패턴 (영문 리포트 포함)
+ALIASES = {"휴젤": r"휴젤|\bHugel\b", "클래시스": r"클래시스|\bClassys\b", "에이피알": r"에이피알|\bAPR\b",
+           "엘앤씨바이오": r"엘앤씨바이오|L&C\s*Bio", "한스바이오메드": r"한스바이오메드|Hans\s*Biomed"}
+
+
+def bnorm(b):
+    """증권사명 비교용 정규화: '한국투자증권'·'한투' 같은 표기 차이는 못 잡고, 접미사 차이만 흡수."""
+    return re.sub(r"(투자증권|금융투자|증권|투자)$", "", re.sub(r"\s+", "", b or ""))
+
+
+def merge_direct(doc, seen, sdate, edate):
+    """증권사 게시판 직접 수집분을 합친다. 같은 종목·증권사·날짜가 이미 있으면(한경 등) 빈 칸만 채운다."""
+    import peer_brokers
+    added = 0
+    for name, fn in peer_brokers.SOURCES:
+        try:
+            rows = fn(sdate, edate)
+        except Exception as e:
+            print(f"[direct] {name}: 실패 — {type(e).__name__}: {str(e)[:120]}"); continue
+        rows = [r for r in rows if r.get("date") and sdate <= r["date"] <= edate and r.get("title")]
+        hit = 0
+        for r in rows:
+            co = next((c for c in COMPANIES if re.search(ALIASES[c["co"]], r["title"], re.I)), None)
+            if not co:
+                continue
+            hit += 1
+            rid = "d_" + re.sub(r"[^0-9a-zA-Z가-힣]", "", f"{bnorm(r['broker'])}{r['date']}{r['title']}")[:60]
+            if rid in seen:
+                continue
+            same = [x for x in doc["reports"] if x["co"] == co["co"] and x["date"] == r["date"] and bnorm(x["broker"]) == bnorm(r["broker"]) and not x["id"].startswith("d_")]
+            if same:
+                x = same[0]
+                if not x.get("analyst") and r.get("analyst"):
+                    x["analyst"] = r["analyst"]
+                continue
+            title = re.sub(r"^\s*(%s)\s*(\(\s*\d{6}\s*\))?\s*[:：\-–]?\s*" % ALIASES[co["co"]], "", r["title"], flags=re.I).strip() or r["title"]
+            doc["reports"].append({"id": rid, "co": co["co"], "code": co["code"], "date": r["date"], "broker": r["broker"],
+                                   "analyst": r.get("analyst") or "", "title": title, "pdf": r.get("pdf"),
+                                   "rating": None, "tp": None, "est": [], "est_status": "pending", "src": "direct"})
+            seen.add(rid); added += 1
+        print(f"[direct] {name}: 목록 {len(rows)}건, 추적 종목 {hit}건")
+    return added
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 DAYS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 14
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -103,6 +147,10 @@ def main():
                                    "rating": r["rating"], "tp": r["tp"], "est": [], "est_status": "pending"})
             seen.add(rid); added += 1
         time.sleep(1.0)
+    # 한경에 새로 들어온 건이 직접 수집분과 같은 리포트면 직접 수집분을 지운다(목표가·의견이 있는 쪽을 남김)
+    hk = {(x["co"], x["date"], bnorm(x["broker"])) for x in doc["reports"] if not x["id"].startswith("d_")}
+    doc["reports"] = [x for x in doc["reports"] if not (x["id"].startswith("d_") and (x["co"], x["date"], bnorm(x["broker"])) in hk and not x.get("est"))]
+    added += merge_direct(doc, {r["id"] for r in doc["reports"]}, sdate, edate)
     doc["reports"].sort(key=lambda r: (r["date"], r["id"]))
     doc["updated"] = now.strftime("%Y-%m-%d %H:%M")
     doc["last_run"] = {"added": added, "errors": errors}
