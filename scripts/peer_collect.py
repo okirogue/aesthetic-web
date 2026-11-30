@@ -87,6 +87,10 @@ def main():
             except Exception as e:
                 print(f"[list fail] {c['co']} p{page}: {e}"); errors += 1; break
             print(f"{c['co']} p{page}: {len(rows)} rows")
+            if not rows and page == 1:   # 구조 변경 진단용
+                h = get(f"{BASE}company_list.naver?searchType=itemCode&itemCode={c['code']}&page=1")
+                i = h.find("nid=")
+                print(f"[debug] len={len(h)} nid@{i} :: {h[max(0,i-600):i+900] if i>=0 else h[:1500]!r}")
             if not rows:
                 break
             for r in rows:
