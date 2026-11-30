@@ -206,3 +206,58 @@
 .bz-tbl th{text-align:left;color:var(--dim);font-size:11px;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .bz-tbl td{padding:7px 8px;border-bottom:1px solid #eef1f3}
 .bz-tbl tr:hover td{background:#f6f9f3}
+
+  /* ===== 국내외 버즈 (2026-11-30 통합) ===== */
+  .bz-glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:6px 0 4px}
+  .bz-glance .g{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04);border-top:3px solid var(--green)}
+  .bz-glance .g.gl{border-top-color:var(--blue)}
+  .bz-glance .h{font-size:12px;font-weight:800;color:var(--green-d);margin-bottom:4px}
+  .bz-glance .g.gl .h{color:#2f6cb0}
+  .bz-glance .big{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+  .bz-glance .big small{font-size:13px;font-weight:600;color:var(--sub);margin-left:2px}
+  .bz-glance .big .up,.bz-glance .big .down{font-size:13px;margin-left:6px}
+  .bz-glance .cap{font-size:11px;color:var(--dim);margin-bottom:8px}
+  .bz-glance .rows{display:grid;gap:3px 18px}
+  .bz-glance .rows.two{grid-template-columns:1fr 1fr}
+  .bz-glance .r{display:flex;gap:8px;align-items:baseline;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .bz-glance .r .n{flex:1;font-weight:700}
+  .bz-glance .r .c{color:var(--sub)}
+  .bz-glance .up{color:var(--up);font-weight:700} .bz-glance .down{color:var(--down);font-weight:700}
+  .bz-zone{display:flex;align-items:center;gap:10px;margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  .bz-zone .z{font-size:11px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:3px 9px}
+  .bz-zone.gl .z{background:var(--blue)}
+  .bz-zone h2{font-size:17px;margin:0;font-weight:800}
+  .bz-zone .note{color:var(--dim);font-size:11px;margin-left:auto;text-align:right}
+  .bz-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 8px;font-size:11px;color:var(--dim)}
+  .bz-sub b{font-size:14.5px;color:var(--txt)}
+  .bz-bar{height:8px;background:#eef1f3;border-radius:4px;overflow:hidden}
+  .bz-bar i{display:block;height:100%;background:var(--limebar);border-radius:4px}
+  .mom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .mom-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .mom-card .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .mom-card .n{font-weight:800;font-size:13.5px}
+  .mom-card .v{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+  .mom-card .s{font-size:11px;color:var(--dim);margin-top:3px}
+  .rd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+  .rd-col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .rd-col .h{font-size:12px;font-weight:800;margin-bottom:6px}
+  .rd-col.pos .h{color:var(--up)} .rd-col.neg .h{color:var(--down)}
+  .rd-col ul{margin:0;padding:0;list-style:none}
+  .rd-col li{font-size:12.5px;padding:7px 0;border-top:1px solid var(--line);line-height:1.5}
+  .rd-col li:first-child{border-top:none;padding-top:0}
+  .rd-col li.none{color:var(--dim)}
+  /* ===== 피어 리포트 ===== */
+  .peer-day{font-size:12px;font-weight:800;color:var(--green-d);margin:16px 0 8px;font-variant-numeric:tabular-nums}
+  .peer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}
+  .peer-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:0 1px 3px rgba(0,0,0,.04);min-width:0}
+  .peer-card .hd{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+  .peer-card .co{font-size:16px;font-weight:800}
+  .peer-card .pdf{font-size:11px;color:var(--green-d);border:1px solid var(--green);border-radius:4px;padding:0 6px;text-decoration:none;font-weight:700}
+  .peer-card .ttl{font-size:13.5px;font-weight:600}
+  .peer-card .meta{font-size:11.5px;color:var(--sub);margin:5px 0 9px}
+  .peer-card .meta b{color:var(--txt)}
+  .peer-card table{font-size:12.5px;box-shadow:none;border:1px solid var(--line)}
+  .peer-card thead th{background:var(--panel2);color:var(--sub);padding:6px 9px;font-weight:700}
+  .peer-card tbody td{padding:6px 9px;font-variant-numeric:tabular-nums}
+  .peer-card .pend{font-size:11.5px;color:var(--dim);border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
+  @media(max-width:520px){.peer-grid{grid-template-columns:1fr}}

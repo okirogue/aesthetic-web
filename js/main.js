@@ -6,9 +6,7 @@ document.querySelectorAll('.tab').forEach(t=>{
     t.classList.add('active');
     document.getElementById('view-'+t.dataset.view).classList.add('active');
     if(t.dataset.view==='stock'&&!stockInited){stockInited=true;renderStockCompanies();renderStockCharts();}
-    if(t.dataset.view==='buzz')renderBuzzTrends();
-    if(t.dataset.view==='trend')loadEU();
-    if(t.dataset.view==='export'&&!expInited){expInited=true;loadExports();}
+    if(t.dataset.view==='buzz')loadEU();
     if(t.dataset.view==='visitors'&&!visitorsInited){visitorsInited=true;loadVisitors();}
     if(t.dataset.view==='reports'&&!repInited){repInited=true;loadReports();}
   };
@@ -63,7 +61,8 @@ function makeCollapsible(){
     if(h.dataset.bound) return; h.dataset.bound='1';
     const tgt=document.getElementById(h.dataset.clps); if(!tgt) return;
     const l=h.querySelector('.l');
-    const caret=document.createElement('span'); caret.textContent='▾'; caret.style.cssText='color:var(--dim);font-size:13px';
+    const closed=!!h.dataset.closed; if(closed) tgt.style.display='none';
+    const caret=document.createElement('span'); caret.textContent=closed?'▸':'▾'; caret.style.cssText='color:var(--dim);font-size:13px';
     l.appendChild(caret); l.style.cursor='pointer'; l.title='클릭하여 접기/펼치기';
     l.onclick=()=>{
       const open=tgt.style.display!=='none';
@@ -78,7 +77,6 @@ function makeCollapsible(){
 makeCollapsible();
 renderNews();
 renderWatchlist();renderCalendar();renderUpcoming();
-loadBuzzJson();
 loadInsights();
 
 // 실데이터 로드 + 5분마다 자동 새로고침 (열어둔 채로 최신 뉴스 반영)

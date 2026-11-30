@@ -1,33 +1,30 @@
-/* 해외 버즈 — 유럽 침투도 · 소비자 후기 · Big6 구글트렌드 (eu_buzz.json) */
+/* 국내외 버즈(해외) — 검색 모멘텀 · 레딧 · 유럽 스캔 상세(접힘) (eu_buzz.json) */
 async function loadEU(){
   if(euDoc) return;
   try{
     const r=await fetch('eu_buzz.json',{cache:'no-store'});
-    if(!r.ok){ document.getElementById('eu-summary').innerHTML='<div class="na-msg">eu_buzz.json 없음 — 주간 스캔 후 생성됩니다</div>'; return; }
+    if(!r.ok){ document.getElementById('eu-mom').innerHTML='<div class="na-msg">eu_buzz.json 없음 — 주간 스캔 후 생성됩니다</div>'; return; }
     let j=await r.json();
     if(!j.weeks){ j={latest:j.week||'2026-W30',weeks:{[j.week||'2026-W30']:j}}; }   // 구버전(단일) 호환
-    euDoc=j; euWeek=j.latest||Object.keys(j.weeks).sort().pop();
+    euDoc=j; euWeek=(typeof insightWeek!=='undefined'&&insightWeek&&j.weeks[insightWeek])?insightWeek:(j.latest||Object.keys(j.weeks).sort().pop());
   }catch(e){ return; }
   renderEUAll();
 }
 function euCur(){ return euDoc&&euDoc.weeks?euDoc.weeks[euWeek]:null; }
-function renderEUAll(){ renderEUWeeks(); renderEUSummary(); renderEUMomentum(); renderEUPen(); renderEUReviews(); renderEUGeoToggle(); renderEUTrend(); }
-function renderEUWeeks(){
-  const el=document.getElementById('eu-weeks'); if(!el||!euDoc) return;
-  const weeks=Object.keys(euDoc.weeks).sort().reverse();
-  el.innerHTML=weeks.map((w,i)=>{
-    const range=isoWeekRange(w);
-    const label=i===0?`이번주(${range})`:i===1?`지난주(${range})`:range;
-    return `<span class="filter-chip ${w===euWeek?'on':''}" onclick="setEUWeek('${w}')">${label}</span>`;
-  }).join('');
+function renderEUAll(){
+  if(typeof renderBzWeeks==='function') renderBzWeeks();
+  const none=!euCur();
+  if(none){ document.getElementById('eu-mom').innerHTML='<div class="na-msg">해당 주차 해외 스캔 없음</div>'; ['eu-reddit','eu-summary','eu-pen-cards','eu-brand-bar','eu-pen-body','eu-clinic-table','eu-reviews'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='';}); document.getElementById('eu-updated').textContent=''; }
+  else{ renderEUSummary(); renderEUMomentum(); renderEUReddit(); renderEUPen(); renderEUReviews(); }
+  if(typeof renderBzGlance==='function') renderBzGlance();
 }
-function setEUWeek(w){ euWeek=w; renderEUAll(); }
+function setEUWeek(w){ if(typeof setBzWeek==='function') setBzWeek(w); else{ euWeek=w; renderEUAll(); } }
 let euSumOpen=false;
 function euSumToggle(){ euSumOpen=!euSumOpen; renderEUSummary(); }
 function renderEUSummary(){
   const d=euCur(); if(!d) return;
   const isLatest=euWeek===(euDoc.latest||Object.keys(euDoc.weeks).sort().pop());
-  document.getElementById('eu-updated').textContent=`${isLatest?'이번주':'주간'} ${isoWeekRange(euWeek)}(월~일) · 트렌드 주간은 구글 기준 일~토 · ${d.updated} 스캔`;
+  document.getElementById('eu-updated').textContent=`${isLatest?'이번주':'주간'} ${isoWeekRange(euWeek)}(월~일) · ${d.updated} 스캔`;
   const el=document.getElementById('eu-summary');
   if(d.highlights&&d.highlights.length){
     const cards=d.highlights.map(h=>`<div class="rev" style="flex:1 1 240px;margin:0"><div style="font-size:13px;font-weight:800;margin-bottom:4px">${h.t}</div><div style="font-size:12.5px;color:var(--sub)">${h.d}</div></div>`).join('');
@@ -38,20 +35,36 @@ function renderEUSummary(){
     el.innerHTML=`<div class="rev" style="border-left:3px solid var(--lime);background:var(--lime-bg)"><div class="top"><span class="src" style="color:var(--green-d);font-weight:700">유럽 시장 종합</span></div><div class="body">${d.summary}</div></div>`;
   }
 }
-function renderEUMomentum(){
-  const d=euCur(); const box=document.getElementById('eu-mom'); if(!box) return;
-  if(!d||!d.trends||!d.trends.series){ box.innerHTML=''; return; }
-  const names={GB:'영국',FR:'프랑스',ES:'스페인',PL:'폴란드',DE:'독일',IT:'이탈리아'};
-  const chips=(d.trends.big6||[]).filter(cc=>d.trends.series[cc]).map(cc=>{
+const EU_CC_KO={GB:'영국',FR:'프랑스',ES:'스페인',PL:'폴란드',DE:'독일',IT:'이탈리아'};
+function _avg(a){ return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0; }
+function euMomentumList(d){ // 리쥬란 검색 모멘텀: 최근 12주 vs 직전 12주 (국가별)
+  if(!d||!d.trends||!d.trends.series) return [];
+  return (d.trends.big6||[]).filter(cc=>d.trends.series[cc]).map(cc=>{
     const rj=d.trends.series[cc][0];
     const rec=_avg(rj.slice(-12)), prev=_avg(rj.slice(-24,-12));
-    const m=prev?Math.round((rec-prev)/prev*100):0;
-    return `<div class="card" style="padding:9px 13px;min-width:92px;cursor:pointer" onclick="euGeo='${cc}';renderEUGeoToggle();renderEUTrend();document.getElementById('euTrendChart').scrollIntoView({behavior:'smooth',block:'center'})">
-      <div class="k" style="margin-bottom:2px">${names[cc]||cc}</div>
-      <div style="font-size:17px;font-weight:800;color:${m>=0?'var(--up)':'var(--down)'}">${m>=0?'▲':'▼'} ${Math.abs(m)}%</div>
-      <div class="s" style="margin-top:1px">리쥬란 모멘텀</div></div>`;
+    return {cc,name:EU_CC_KO[cc]||cc,m:prev?Math.round((rec-prev)/prev*100):0,rec,prev,pts:rj.slice(-24)};
+  });
+}
+function _euSpark(pts,col){ // 24주 스파크라인 — 왼쪽 절반(직전 12주)은 옅게, 오른쪽(최근 12주)은 진하게
+  const W=150,H=38,mx=Math.max(...pts,1),n=pts.length; if(n<2) return '';
+  const xy=pts.map((v,i)=>[Math.round(i/(n-1)*W*10)/10,Math.round((H-3-(v/mx)*(H-6))*10)/10]);
+  const h=Math.max(1,n-12);
+  const seg=a=>a.map(p=>p.join(',')).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:38px;display:block" aria-hidden="true">
+    <line x1="${xy[h][0]}" y1="0" x2="${xy[h][0]}" y2="${H}" stroke="#dbe0e5" stroke-dasharray="2 3"/>
+    <polyline points="${seg(xy.slice(0,h+1))}" fill="none" stroke="#b9c2cb" stroke-width="1.6"/>
+    <polyline points="${seg(xy.slice(h))}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+}
+function renderEUMomentum(){
+  const d=euCur(); const box=document.getElementById('eu-mom'); if(!box) return;
+  const ms=euMomentumList(d).sort((a,b)=>b.m-a.m);
+  if(!ms.length){ box.innerHTML='<div class="na-msg">검색 모멘텀 수집분 없음</div>'; return; }
+  const cards=ms.map(x=>{
+    const col=x.m>=0?'#4e9d46':'#d9534f';
+    return `<div class="mom-card"><div class="t"><span class="n">${x.name}</span><span class="v" style="color:${col}">${x.m>=0?'▲':'▼'} ${Math.abs(x.m)}%</span></div>
+      ${_euSpark(x.pts,col)}<div class="s">지수 평균 ${x.prev} → <b>${x.rec}</b></div></div>`;
   }).join('');
-  box.innerHTML=chips?`<div class="sec-h" style="margin:14px 0 10px"><div class="l"><h2 style="font-size:14.5px">리쥬란 검색 모멘텀 — Big6</h2></div><span class="note">최근 12주 vs 직전 12주 · 클릭 시 해당국 차트</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">${chips}</div>`:'';
+  box.innerHTML=`<div class="bz-sub"><b>리쥬란 검색 모멘텀</b><span>유럽 Big6 · 최근 12주 vs 직전 12주 · 선=최근 24주 상대 검색지수(국가별 0–100, 국가 간 높이 비교 불가)</span></div><div class="mom-grid">${cards}</div>`;
 }
 const EU_CC_ALL={GB:'영국',FR:'프랑스',DE:'독일',ES:'스페인',IT:'이탈리아',PL:'폴란드',NL:'네덜란드',CZ:'체코',SE:'스웨덴',NO:'노르웨이',FI:'핀란드',CH:'스위스',IE:'아일랜드',GR:'그리스',RO:'루마니아',LT:'리투아니아',HU:'헝가리',BE:'벨기에',BG:'불가리아',DK:'덴마크',EE:'에스토니아',SK:'슬로바키아',HR:'크로아티아',TR:'튀르키예',PT:'포르투갈',AT:'오스트리아',SI:'슬로베니아',LV:'라트비아',MT:'몰타',CY:'키프로스',LU:'룩셈부르크',IS:'아이슬란드',RS:'세르비아',UA:'우크라이나'};
 /* ===== 유럽 침투도 v2 — 브랜드 필터 · 국가 타일 · 브랜드×국가 매트릭스 ===== */
@@ -184,8 +197,23 @@ function euRegToggle(r){ euRegOpen[r]=!euRegOpen[r]; renderEUReviews();
   if(euRegOpen[r]){ const el=document.getElementById('eu-reg-'+r); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); } }
 function _euItem(x){ const t=typeof x==='string'?x:x.t, u=typeof x==='object'&&x.u?x.u:null;
   return `${t}${u?` <a href="${u}" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap">원문↗</a>`:''}`; }
+let euRdOpen=false;
+function euRdToggle(){ euRdOpen=!euRdOpen; renderEUReddit(); }
+function renderEUReddit(){
+  const el=document.getElementById('eu-reddit'); if(!el) return;
+  const rd=(((euCur()||{}).reviews||{}).regions||[]).find(r=>r.region==='REDDIT');
+  if(!rd){ el.innerHTML='<div class="bz-sub"><b>레딧</b><span>수집분 없음</span></div>'; return; }
+  const lab={new:['신규 발화','pos'],threads:['활성 스레드','neu'],none:['신규 없음','neu']}[rd.status||'none'];
+  const li=(a,cls)=>(a||[]).map(t=>`<li>${_euItem(t)}</li>`).join('')||'<li class="none">해당 없음</li>';
+  const srcs=(rd.sources||[]).map(s=>`<a href="${s.url}" target="_blank" class="filter-chip" style="text-decoration:none;padding:2px 9px;font-size:11px">${s.site}</a>`).join(' ');
+  el.innerHTML=`<div class="bz-sub"><b>레딧 (글로벌)</b><span class="senti ${lab[1]}" style="font-size:10px;padding:2px 8px;border-radius:12px;font-weight:700">${lab[0]}</span><span>r/KoreanBeauty 등 · 긍정 ${(rd.pos||[]).length} · 부정 ${(rd.neg||[]).length}</span></div>
+    <div class="rd-grid"><div class="rd-col pos"><div class="h">▲ 긍정 · 수요 신호</div><ul>${li(rd.pos)}</ul></div><div class="rd-col neg"><div class="h">▼ 부정 · 리스크</div><ul>${li(rd.neg)}</ul></div></div>
+    <div style="text-align:center;margin:6px 0 4px"><span class="filter-chip" onclick="euRdToggle()">${euRdOpen?'주간 요약 접기 ▴':'주간 요약 전문 보기 ▾'}</span></div>
+    ${euRdOpen?`<div class="rev" style="border-left:3px solid var(--lime);background:var(--lime-bg)"><div class="body">${rd.summary||''}</div>${srcs?`<div style="margin-top:7px;display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span style="font-size:10px;color:var(--green-d);font-weight:800">SRC</span> ${srcs}</div>`:''}</div>`:''}`;
+}
 function renderEUReviews(){
-  const rv=(euCur()||{}).reviews;
+  const rv0=(euCur()||{}).reviews;
+  const rv=rv0?{...rv0,regions:(rv0.regions||[]).filter(r=>r.region!=='REDDIT')}:null; // 레딧은 상단 전용 카드로 분리
   if(!rv){ document.getElementById('eu-reviews').innerHTML='<div class="na-msg">첫 스캔(2026-W30 · 7/24) 이전 주 — 후기 수집분 없음</div>'; return; }
   const themeChips=(a,cls)=>a.map(t=>`<div style="font-size:13px;margin:3px 0"><span style="color:var(--${cls});font-weight:700">${cls==='up'?'▲':'▼'}</span> ${_euItem(t)}</div>`).join('');
   const overall=`<div class="rev" style="margin-bottom:10px"><div class="top"><span style="font-size:14px;font-weight:800">유럽 소비자 반응 종합</span><span class="senti neu">브랜드 인지 초기</span></div><div class="body" style="margin-bottom:7px">${rv.overall.summary}</div>${themeChips(rv.overall.pos_themes,'up')}${themeChips(rv.overall.neg_themes,'down')}</div>`;
@@ -211,39 +239,3 @@ function renderEUReviews(){
   const opened=rv.regions.filter(r=>euRegOpen[r.region]).map(regionCard).join('');
   document.getElementById('eu-reviews').innerHTML=overall+board+opened+(rv.notes?`<div class="unit" style="text-align:left">※ ${rv.notes}</div>`:'');
 }
-function renderEUGeoToggle(){
-  const names={GB:'영국',FR:'프랑스',ES:'스페인',PL:'폴란드',DE:'독일',IT:'이탈리아'};
-  document.getElementById('eu-geo-toggle').innerHTML=euCur().trends.big6.map(cc=>`<button class="${cc===euGeo?'active':''}" data-geo="${cc}">${names[cc]||cc}</button>`).join('');
-  document.querySelectorAll('#eu-geo-toggle button').forEach(b=>b.onclick=()=>{euGeo=b.dataset.geo;renderEUGeoToggle();renderEUTrend();});
-}
-function euWeekLabels(t,n,off){
-  const start=new Date(t.start+'T00:00:00Z');
-  return Array.from({length:n},(_,i)=>{const d=new Date(start);d.setUTCDate(start.getUTCDate()+(i+off)*7+6);return `${String(d.getUTCFullYear()).slice(2)}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;}); // 라벨=주 종료 토요일
-}
-const EU_CC_KO={GB:'영국',FR:'프랑스',ES:'스페인',PL:'폴란드',DE:'독일',IT:'이탈리아'};
-function _avg(a){ return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0; }
-function renderEUTrend(){
-  const t=euCur().trends; const s=t.series[euGeo]; if(!s) return;
-  const N=s[0].length, w=Math.min(euPeriodW,N), off=N-w;
-  const labels=euWeekLabels(t,w,off);
-  const ds=t.keywords.map((k,i)=>({label:k,data:s[i].slice(off),borderColor:EU_KW_COLORS[k]||'#888',backgroundColor:'transparent',tension:.3,borderWidth:k==='Rejuran'?3:1.5,pointRadius:0}));
-  try{
-    if(euTrendChart)euTrendChart.destroy();
-    euTrendChart=new Chart(document.getElementById('euTrendChart'),{type:'line',data:{labels,datasets:ds},
-      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#67707b',font:{size:11}}}},scales:{x:{...axisOpt.x,ticks:{...axisOpt.x.ticks,maxTicksLimit:10}},y:{...axisOpt.y,min:0,max:100}}}});
-  }catch(e){}
-  const months=Math.round(w/4.33);
-  const note=document.getElementById('eu-table-note');
-  if(note) note.textContent=`표: 최근 ${months}개월 평균 검색지수 · 모멘텀 = 리쥬란 최근 12주 vs 직전 12주`;
-  const rows=t.big6.filter(cc=>t.series[cc]).map(cc=>{
-    const cs=t.series[cc];
-    const avgs=t.keywords.map((k,i)=>_avg(cs[i].slice(cs[i].length-w)));
-    const rj=cs[0]; const rec=_avg(rj.slice(-12)), prev=_avg(rj.slice(-24,-12));
-    const m=prev?Math.round((rec-prev)/prev*100):0, mc=m>=0?'up':'down', ms=m>=0?'▲':'▼';
-    return `<tr${cc===euGeo?' style="background:var(--lime-bg)"':''}><td>${EU_CC_KO[cc]||cc}</td>${avgs.map((v,i)=>`<td${i===0?' class="hl"':''}>${v}</td>`).join('')}<td class="${mc}">${ms} ${Math.abs(m)}%</td></tr>`;
-  }).join('');
-  const kwHead=t.keywords.map((k,i)=>`<th>${k}${i===0?' ★':''}</th>`).join('');
-  document.getElementById('eu-trend-table').innerHTML=`<table><thead><tr><th>국가</th>${kwHead}<th>모멘텀</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
-document.querySelectorAll('#eu-period-toggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#eu-period-toggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');euPeriodW=+b.dataset.w;renderEUTrend();});
-

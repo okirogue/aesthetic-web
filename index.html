@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex, nofollow" />
 <title>에스테틱 모니터링 · 재무팀</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="css/style.css?v=20260817a">
+<link rel="stylesheet" href="css/style.css?v=20261130a">
 </head>
 <body>
 <div class="wrap">
@@ -19,9 +19,7 @@
     <button class="tab active" data-view="news">데일리 뉴스</button>
     <button class="tab" data-view="stock">주가 추이</button>
     <button class="tab" data-view="calendar">이벤트 캘린더</button>
-    <button class="tab" data-view="buzz">국내 버즈</button>
-    <button class="tab" data-view="trend">해외 버즈</button>
-    <button class="tab" data-view="export">수출 데이터</button>
+    <button class="tab" data-view="buzz">국내외 버즈</button>
     <button class="tab" data-view="visitors">방한 외국인</button>
     <button class="tab" data-view="reports">리포트</button>
   </div>
@@ -103,80 +101,31 @@
     <div class="up-list" id="upcoming"></div>
   </section>
 
-  <!-- ============ BUZZ ============ -->
+  <!-- ============ 국내외 버즈 (국내: 네이버 카페 / 해외: 검색 모멘텀 + 레딧) ============ -->
   <section class="view" id="view-buzz">
-    <div class="sec-h" data-clps="buzz-sec-idx"><div class="l"><h2>검색지수 · 네이버 데이터랩</h2></div><span class="note" id="buzz-idx-note">주단위(월~일 · 라벨=주 종료 일요일) · 제목 클릭 시 접기/펼치기</span></div>
-    <div id="buzz-sec-idx">
-      <div class="sec-h"><div class="l"><h2>기간</h2></div>
-        <div class="toggle" id="period-buzz">
-          <button data-w="4">1개월</button><button data-w="13">3개월</button><button data-w="26">6개월</button><button class="active" data-w="52">12개월</button>
-        </div>
-      </div>
-      <div class="add-form" style="margin:2px 0 8px"><input id="buzz-from" type="date" style="width:150px" /><input id="buzz-to" type="date" style="width:150px" /><button onclick="applyBuzzRange()">적용</button></div>
+    <div class="sec-h"><div class="l"><h2>주차 선택</h2></div><span class="note">매주 월요일 갱신 · 국내·해외 공통</span></div>
+    <div class="chips" id="bz-weeks" style="margin-bottom:8px"></div>
+    <div class="bz-glance" id="bz-glance"></div>
 
-      <div id="buzz-charts"><div class="na-msg">데이터 수집 전 — 봇 배포 후 자동 생성됩니다</div></div>
-    </div>
+    <div class="bz-zone kr"><span class="z">국내</span><h2>네이버 카페</h2><span class="note" id="insight-note">주 1회 Claude 요약</span></div>
+    <div id="insight-summary"></div>
+    <div id="insights"><div class="na-msg">아직 분석 데이터가 없습니다</div></div>
 
-    <div class="sec-h" data-clps="buzz-sec-insight"><div class="l"><h2>제품별 정성 분석 · 버즈</h2></div><span class="note" id="insight-note">네이버 카페·블로그 · 주 1회 Claude 요약</span></div>
-    <div id="buzz-sec-insight">
-      <div class="chips" id="insight-weeks" style="margin-bottom:8px"></div>
-      <div id="insight-summary"></div>
-      <div id="insights"><div class="na-msg">아직 분석 데이터가 없습니다 — 봇 /buzzraw 수집 후 Cowork에서 "버즈 요약해줘"</div></div>
-    </div>
-  </section>
+    <div class="bz-zone gl"><span class="z">해외</span><h2>검색 모멘텀 · 레딧</h2><span class="note" id="eu-updated"></span></div>
+    <div id="eu-mom"><div class="na-msg">eu_buzz.json 로딩 중...</div></div>
+    <div id="eu-reddit"></div>
 
-  <!-- ============ 해외 버즈 (EU) ============ -->
-  <section class="view" id="view-trend">
-    <div class="sec-h"><div class="l"><h2>주차 선택</h2></div><span class="note">매주 월요일 스캔 · 주차별 누적</span></div>
-    <div class="chips" id="eu-weeks" style="margin-bottom:8px"></div>
-
-    <div class="sec-h"><div class="l"><h2>종합 판단</h2></div><span class="note" id="eu-updated"></span></div>
-    <div id="eu-summary"><div class="na-msg">eu_buzz.json 로딩 중...</div></div>
-    <div id="eu-mom"></div>
-
-    <div class="sec-h" data-clps="eu-sec-pen"><div class="l"><h2>유럽 침투도 — PN 시술 취급 클리닉 레지스트리</h2></div><span class="note">클리닉 자체 홈페이지에 시술 명시 확인분 · 브랜드별·국가별 · 주 1회 갱신</span></div>
-    <div id="eu-sec-pen">
+    <div class="sec-h" data-clps="eu-sec-detail" data-closed="1"><div class="l"><h2>유럽 스캔 상세 — 클리닉 레지스트리 · 지역별 발화</h2></div><span class="note">기본 접힘 · 제목 클릭 시 펼치기</span></div>
+    <div id="eu-sec-detail">
+      <div id="eu-summary"></div>
+      <div class="sec-h"><div class="l"><h2>유럽 침투도 — PN 시술 취급 클리닉 레지스트리</h2></div><span class="note">클리닉 자체 홈페이지에 시술 명시 확인분 · 주 1회 갱신</span></div>
       <div class="cards" id="eu-pen-cards"></div>
       <div id="eu-brand-bar"></div>
       <div id="eu-pen-body"></div>
       <div id="eu-clinic-table" style="margin-top:8px"></div>
+      <div class="sec-h"><div class="l"><h2>지역별 발화 · 소비자 평가</h2></div><span class="note">지역별 소비자 정보공유 사이트 · 매체 체험기 요약</span></div>
+      <div id="eu-reviews"></div>
     </div>
-
-    <div class="sec-h" data-clps="eu-reviews"><div class="l"><h2>시술 후기 · 소비자 평가</h2></div><span class="note">지역별 소비자 정보공유 사이트 · 매체 체험기 요약</span></div>
-    <div id="eu-reviews"></div>
-
-    <div class="sec-h" data-clps="eu-sec-trend"><div class="l"><h2>Big6 구글 트렌드 — 스킨부스터 경쟁 비교</h2></div><span class="note">상대 검색지수(0–100) · 주단위(일~토 · 라벨=주 종료 토요일) · 절대 판매량 아님</span></div>
-    <div id="eu-sec-trend">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <div class="toggle" id="eu-geo-toggle"></div>
-        <div class="toggle" id="eu-period-toggle">
-          <button data-w="4">1개월</button><button data-w="13">3개월</button><button data-w="26">6개월</button><button class="active" data-w="52">12개월</button>
-        </div>
-      </div>
-      <div class="chart-box" style="margin-top:10px"><canvas id="euTrendChart"></canvas></div>
-      <div class="unit" id="eu-table-note">표: 선택기간 평균 검색지수 · 모멘텀 = 리쥬란 최근 12주 vs 직전 12주</div>
-      <div id="eu-trend-table"></div>
-    </div>
-  </section>
-
-  <!-- ============ EXPORT ============ -->
-  <section class="view" id="view-export">
-    <div class="sec-h"><div class="l"><h2>수출 데이터 · 리쥬란류(HS 3304999000)</h2></div><span class="note" id="exp-note">TRASS 무역통계 · 확정 매월 15일 / 잠정 1·11·21일</span></div>
-    <div class="sec-h"><div class="l"><h2>월간 분석</h2></div><span class="note" id="exp-ins-note">확정치 갱신 시 작성</span></div>
-    <div class="chips" id="exp-ins-months"></div>
-    <div id="exp-insights"><div class="na-msg">아직 분석이 없습니다</div></div>
-    <div class="sec-h"><div class="l"><h2>확정 — 강릉 OUT (리쥬란 프록시)</h2></div><span class="note">강릉시 통관 수출만 집계 · 확정치(수리일) · 매월 15일경 전월분 반영 · ※ 26.08부터 HS 330499(6단위) 기준 — TRASS 시군구×10단위 조회 제한, 7월까지는 3304999000</span></div>
-    <div class="cards" id="exp-cards"><div class="na-msg">불러오는 중…</div></div>
-    <div class="sec-h"><div class="l"><h2>강릉 OUT — 국가별 월별</h2></div><span class="note">천 달러 · 강릉발 수출의 국가 구성</span></div>
-    <div class="chart-box"><canvas id="exp-gn-chart"></canvas></div>
-    <div class="chips" id="exp-share-chips" style="margin:2px 0 8px"></div>
-    <div class="chart-box"><div id="exp-share-ttl" style="font-size:12px;color:var(--sub);font-weight:700;margin-bottom:6px"></div><canvas id="exp-share-chart" style="max-height:240px"></canvas></div>
-    <div class="sec-h"><div class="l"><h2>잠정 — 전국 (당월 페이스)</h2></div><span class="note">잠정치 공표: 전월분 1일 · 1~10일분 11일 · 1~20일분 21일</span></div>
-    <div class="cards" id="exp-tcards"></div>
-    <div class="sec-h"><div class="l"><h2>전국 — 월중 페이스 (10일 단위 누계)</h2></div><span class="note">백만 달러 · 1~10일/1~20일 스냅샷은 2026.07부터 갱신 시점마다 누적</span></div>
-    <div class="chart-box"><canvas id="exp-pace-chart"></canvas></div>
-    <div class="sec-h"><div class="l"><h2>전국 — 국가별 월별 (잠정 포함)</h2></div><span class="note">백만 달러 · 한국 전체 3304999000(강릉 아님) · 마지막 달은 잠정 누계 · 기타 = 전체 − 상위 6개국</span></div>
-    <div class="chart-box"><canvas id="exp-tnat-chart"></canvas></div>
   </section>
 
   <!-- ============ 방한 외국인 × 피부과 소비 ============ -->
@@ -197,6 +146,10 @@
   </section>
 
   <section class="view" id="view-reports">
+    <div class="toggle" id="rep-mode" style="margin-bottom:4px">
+      <button class="active" data-m="pharma">파마리서치</button><button data-m="peer">피어 리포트</button>
+    </div>
+    <div id="rep-pane-pharma">
     <div class="sec-h"><div class="l"><h2>증권사 리포트 · 파마리서치</h2></div><span class="note" id="rep-note">PDF 원문 + 부문별 매출 추정</span></div>
     <div class="rep-strip" id="rep-strip"><span class="na-msg" style="padding:0">불러오는 중…</span></div>
     <div class="rep-hero" id="rep-hero"></div>
@@ -220,20 +173,28 @@
     <div class="chips" id="rep-season-tabs"></div>
     <div class="chips" id="rep-type-chips"></div>
     <div id="rep-list"></div>
+    </div>
+    <div id="rep-pane-peer" style="display:none">
+      <div class="sec-h"><div class="l"><h2>피어 리포트 · 추정치</h2></div><span class="note" id="peer-note">네이버 금융 리서치 자동 수집</span></div>
+      <div class="chips" id="peer-co-chips"></div>
+      <div class="chips" id="peer-month-chips"></div>
+      <div id="peer-list"><div class="na-msg">불러오는 중…</div></div>
+      <div class="unit" style="text-align:left;margin-top:10px">현재 = 이번 리포트 추정 · 이전 = 같은 증권사 직전 리포트 · 수정률 = 현재÷이전 · 컨센 = 수집 시점 시장 컨센서스 · 괴리율 = 현재÷컨센 · 영업이익 억원</div>
+    </div>
   </section>
 
-  <div class="seed">뉴스·주가·버즈·방한통계·수출: 실데이터 자동/반자동 수집 — 캘린더 일부는 수기 관리</div>
+  <div class="seed">뉴스·주가·버즈·방한통계·리포트: 실데이터 자동/반자동 수집 — 캘린더 일부는 수기 관리</div>
 </div>
 
-<script src="js/core.js?v=20260921a"></script>
+<script src="js/core.js?v=20261130a"></script>
 <script src="js/news.js?v=20260805a"></script>
 <script src="js/calendar.js?v=20260727b"></script>
-<script src="js/buzz.js?v=20260817a"></script>
-<script src="js/eu.js?v=20260921a"></script>
-<script src="js/exports.js?v=20260801a"></script>
+<script src="js/buzz.js?v=20261130a"></script>
+<script src="js/eu.js?v=20261130a"></script>
 <script src="js/stock.js?v=20260731a"></script>
 <script src="js/visitors.js?v=20260727d"></script>
 <script src="js/reports.js?v=20261021a"></script>
-<script src="js/main.js?v=20260730a"></script>
+<script src="js/peer.js?v=20261130a"></script>
+<script src="js/main.js?v=20261130a"></script>
 </body>
 </html>
