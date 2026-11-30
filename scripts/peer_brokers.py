@@ -54,25 +54,32 @@ def kb(sdate, edate):
 
 
 def nh(sdate, edate):
-    p = {"trName": "H3211", "rshPprDruTmSt": "00000000", "rshPprNo": "",
-         "rshPprDruDtSt": sdate.replace("-", ""), "rshPprDruDtEd": edate.replace("-", "")}
+    """NH는 하루 단위 조회만 받는다 → 기간 내 평일을 하루씩 돈다."""
+    import datetime
     out = []
-    for _ in range(60):
-        j = _req("https://m.nhqv.com/research/commonTr.json", data=p, as_json=True,
-                 headers={"Accept": "application/json, text/javascript, */*; q=0.01"})
-        blk = j.get("H3211") or {}
-        cnt = int(((blk.get("H3211OutBlock1") or [{}])[0]).get("iqrCnt") or 0)
-        rows = blk.get("H3211OutBlock2") or []
-        if not cnt or not rows:
-            break
-        for a in rows:
-            if a.get("hpgeFleUrlCts"):
-                out.append({"broker": "NH투자증권", "date": _d(a.get("rshPprDruDtNm")), "title": _t(a.get("rshPprTilCts")),
-                            "analyst": _t(a.get("rshPprDruEmpFnm")), "pdf": a["hpgeFleUrlCts"]})
-        if cnt < 11:
-            break
-        p["rshPprNo"] = rows[-1].get("rshPprNo", "")
-        time.sleep(0.3)
+    d0, d1 = datetime.date.fromisoformat(sdate), datetime.date.fromisoformat(edate)
+    day = d1
+    while day >= d0:
+        if day.weekday() < 5:
+            ds_ = day.strftime("%Y%m%d")
+            p = {"trName": "H3211", "rshPprDruTmSt": "00000000", "rshPprNo": "", "rshPprDruDtSt": ds_, "rshPprDruDtEd": ds_}
+            for _ in range(30):
+                j = _req("https://m.nhqv.com/research/commonTr.json", data=p, as_json=True,
+                         headers={"Accept": "application/json, text/javascript, */*; q=0.01"})
+                blk = j.get("H3211") or {}
+                cnt = int(((blk.get("H3211OutBlock1") or [{}])[0]).get("iqrCnt") or 0)
+                rows = blk.get("H3211OutBlock2") or []
+                if not cnt or not rows:
+                    break
+                for a in rows:
+                    if a.get("hpgeFleUrlCts"):
+                        out.append({"broker": "NH투자증권", "date": _d(a.get("rshPprDruDtNm")), "title": _t(a.get("rshPprTilCts")),
+                                    "analyst": _t(a.get("rshPprDruEmpFnm")), "pdf": a["hpgeFleUrlCts"]})
+                if cnt < 11:
+                    break
+                p["rshPprNo"] = rows[-1].get("rshPprNo", "")
+            time.sleep(0.15)
+        day -= datetime.timedelta(days=1)
     return out
 
 
@@ -118,7 +125,9 @@ def kiwoom(sdate, edate):
 def mirae(sdate, edate):
     out = []
     for page in range(1, 9):
-        h = _req(f"https://securities.miraeasset.com/bbs/board/message/list.do?categoryId=1521&pageIndex={page}")
+        h = _req(f"https://securities.miraeasset.com/bbs/board/message/list.do?categoryId=1521&pageIndex={page}",
+                 headers={"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "ko-KR,ko;q=0.9",
+                          "Referer": "https://securities.miraeasset.com/"})
         n = 0
         for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S | re.I):
             tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)
@@ -138,8 +147,8 @@ def mirae(sdate, edate):
 
 def hmsec(sdate, edate):
     out = []
-    for cat in (1, 2):
-        for page in range(1, 6):
+    for cat in (1, 2, 3):
+        for page in range(1, 9):
             j = _req("https://www.hmsec.com/research/research_list_ajax.do?" + urllib.parse.urlencode({"Menu_category": cat, "curPage": page}), as_json=True)
             items = j.get("data_list") or []
             if not items:
@@ -151,7 +160,12 @@ def hmsec(sdate, edate):
             if out[-1]["date"] and out[-1]["date"] < sdate:
                 break
             time.sleep(0.3)
-    return out
+    seen, uniq = set(), []
+    for r in out:
+        k = (r["date"], r["title"])
+        if k not in seen:
+            seen.add(k); uniq.append(r)
+    return uniq
 
 
 def ds(sdate, edate):
