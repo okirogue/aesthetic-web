@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 11:35",
+ "updated": "2026-11-30 11:37",
  "companies": [
   {
    "co": "휴젤",
@@ -67,6 +67,21 @@
    "est_status": "pending"
   },
   {
+   "id": "d_키움20260807휴젤145020깔끔하잖아숫자로도기술적으로도",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-08-07",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "깔끔하잖아 숫자로도 기술적으로도",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1786019635953.pdf&makeDt=2026.08.07",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_651547",
    "co": "휴젤",
    "code": "145020",
@@ -79,6 +94,21 @@
    "tp": 380000,
    "est": [],
    "est_status": "pending"
+  },
+  {
+   "id": "d_키움20260813클래시스214150가이던스하향조정과함께먼길가는중",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-08-13",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "가이던스 하향 조정과 함께 먼 길 가는 중",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1786542243071.pdf&makeDt=2026.08.13",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
   },
   {
    "id": "hk_651648",
@@ -123,6 +153,21 @@
    "est_status": "pending"
   },
   {
+   "id": "d_신한20260828클래시스NDR후기눈높이하향반영완료",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-08-28",
+   "broker": "신한투자증권",
+   "analyst": "김지영",
+   "title": "; NDR 후기: 눈높이 하향 반영 완료",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=353569",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_652161",
    "co": "에이피알",
    "code": "278470",
@@ -137,6 +182,21 @@
    "est_status": "pending"
   },
   {
+   "id": "d_키움20260921휴젤145020줄건줘",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-09-21",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "줄 건 줘",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1789884721593.pdf&makeDt=2026.09.21",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_652519",
    "co": "휴젤",
    "code": "145020",
@@ -149,6 +209,21 @@
    "tp": 340000,
    "est": [],
    "est_status": "pending"
+  },
+  {
+   "id": "d_신한20260928휴젤미국침투가속화를위한전략적전환",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-09-28",
+   "broker": "신한투자증권",
+   "analyst": "김지영",
+   "title": "; 미국 침투 가속화를 위한 전략적 전환",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=353989",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
   },
   {
    "id": "hk_652614",
@@ -179,6 +254,36 @@
    "est_status": "pending"
   },
   {
+   "id": "d_신한20261013에이피알외형성장위한일시후퇴",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-10-13",
+   "broker": "신한투자증권",
+   "analyst": "박현진",
+   "title": "; 외형 성장 위한 일시 후퇴",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=354238",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_신한20261013엘앤씨바이오미국공급계약체결",
+   "co": "엘앤씨바이오",
+   "code": "290650",
+   "date": "2026-10-13",
+   "broker": "신한투자증권",
+   "analyst": "김지영",
+   "title": "; 미국 공급계약 체결完",
+   "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=354237",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
    "id": "hk_652906",
    "co": "에이피알",
    "code": "278470",
@@ -205,6 +310,36 @@
    "tp": 480000,
    "est": [],
    "est_status": "pending"
+  },
+  {
+   "id": "d_키움20261021휴젤145020직판하러가는길",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-10-21",
+   "broker": "키움증권",
+   "analyst": "신민수",
+   "title": "직판하러 가는 길",
+   "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1792481783614.pdf&makeDt=2026.10.21",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_KB20261030AI실적속보에이피알2784702026년3분기컨퍼런스콜요약",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-10-30",
+   "broker": "KB증권",
+   "analyst": "손민영",
+   "title": "AI 실적속보: 에이피알 (278470) : 2026년 3분기 컨퍼런스콜 요약",
+   "pdf": "http://rdata.kbsec.com/pdf_data/20261030102747187K.pdf",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
   },
   {
    "id": "d_KB20261102에이피알278470나무보다숲을보자",
@@ -514,7 +649,7 @@
   }
  ],
  "last_run": {
-  "added": 1,
+  "added": 9,
   "errors": 0
  }
 }
