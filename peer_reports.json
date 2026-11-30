@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 11:32",
+ "updated": "2026-11-30 11:35",
  "companies": [
   {
    "co": "휴젤",
@@ -230,6 +230,21 @@
    "analyst": "손예빈",
    "title": "수익성 부담을 덜어줄 Q의 반등을 기다리며",
    "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1793570275084.pdf&makeDt=2026.11.02",
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "pending",
+   "src": "direct"
+  },
+  {
+   "id": "d_현대차20261102에이피알278470환율은아쉽지만강한수요는여전히지속",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-02",
+   "broker": "현대차증권",
+   "analyst": "하희지",
+   "title": "환율은 아쉽지만, 강한 수요는 여전히 지속",
+   "pdf": "https://www.hmsec.com/documents/research/20261030170559363_ko.pdf",
    "rating": null,
    "tp": null,
    "est": [],
@@ -499,7 +514,7 @@
   }
  ],
  "last_run": {
-  "added": 11,
+  "added": 1,
   "errors": 0
  }
 }
