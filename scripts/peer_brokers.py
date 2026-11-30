@@ -70,6 +70,8 @@ def nh(sdate, edate):
                 cnt = int(((blk.get("H3211OutBlock1") or [{}])[0]).get("iqrCnt") or 0)
                 rows = blk.get("H3211OutBlock2") or []
                 if not cnt or not rows:
+                    if day == d1 - datetime.timedelta(days=3) or (not out and day == d0):
+                        print("[direct] NH 응답 형태:", json.dumps(j, ensure_ascii=False)[:300])
                     break
                 for a in rows:
                     if a.get("hpgeFleUrlCts"):
@@ -184,7 +186,8 @@ def ds(sdate, edate):
                     continue
                 n += 1
                 pm = re.search(r'href="([^"]*download\.php[^"]*)"', tr)
-                out.append({"broker": "DS투자증권", "date": d, "title": _t(tds[1]), "analyst": _t(tds[4]),
+                cand = [x for x in map(_t, tds[2:]) if x and not re.fullmatch(r"[\d,./\-: ]+", x)]
+                out.append({"broker": "DS투자증권", "date": d, "title": _t(tds[1]), "analyst": cand[0] if cand else "",
                             "pdf": urllib.parse.urljoin(url, html.unescape(pm.group(1))) if pm else None})
             if not n or (out and out[-1]["date"] < sdate):
                 break
