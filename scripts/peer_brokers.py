@@ -18,8 +18,15 @@ def _req(url, data=None, headers=None, as_json=False, json_body=None, timeout=25
         body = json.dumps(json_body).encode(); h.setdefault("Content-Type", "application/json")
     elif data is not None:
         body = urllib.parse.urlencode(data).encode(); h.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
-    with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=h), timeout=timeout) as r:
-        raw = r.read(); ctype = r.headers.get("Content-Type", "")
+    for attempt in (1, 2):   # 일시적 끊김·타임아웃은 한 번만 재시도
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=h), timeout=timeout) as r:
+                raw = r.read(); ctype = r.headers.get("Content-Type", "")
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(2)
     m = re.search(r"charset=([\w-]+)", ctype, re.I)
     for enc in ([m.group(1)] if m else []) + ["utf-8", "euc-kr", "cp949"]:
         try:
@@ -41,15 +48,20 @@ def _t(s):
 
 
 def kb(sdate, edate):
-    j = _req("https://rc.kbsec.com/ajax/categoryReportList.json", as_json=True,
-             json_body={"pageNo": 1, "pageSize": 500, "templateid": "", "lowTempId": "", "folderid": "", "callGbn": "RCLIST",
-                        "registdateFrom": sdate.replace("-", ""), "registdateTo": edate.replace("-", "")})
     out = []
-    for it in (j.get("response") or {}).get("reportList") or []:
-        t, sub = _t(it.get("docTitle")), _t(it.get("docTitleSub"))
-        title = f"{t} : {sub}" if t and sub and t not in sub else (sub or t)
-        out.append({"broker": "KB증권", "date": _d(it.get("publicDate")), "title": title, "analyst": _t(it.get("analystNm")),
-                    "pdf": f"http://rdata.kbsec.com/pdf_data/{it.get('documentid')}.pdf"})
+    for page in range(1, 9):
+        j = _req("https://rc.kbsec.com/ajax/categoryReportList.json", as_json=True,
+                 json_body={"pageNo": page, "pageSize": 500, "templateid": "", "lowTempId": "", "folderid": "", "callGbn": "RCLIST",
+                            "registdateFrom": sdate.replace("-", ""), "registdateTo": edate.replace("-", "")})
+        items = (j.get("response") or {}).get("reportList") or []
+        for it in items:
+            t, sub = _t(it.get("docTitle")), _t(it.get("docTitleSub"))
+            title = f"{t} : {sub}" if t and sub and t not in sub else (sub or t)
+            out.append({"broker": "KB증권", "date": _d(it.get("publicDate")), "title": title, "analyst": _t(it.get("analystNm")),
+                        "pdf": f"http://rdata.kbsec.com/pdf_data/{it.get('documentid')}.pdf"})
+        if len(items) < 500:
+            break
+        time.sleep(0.4)
     return out
 
 
@@ -88,7 +100,7 @@ def nh(sdate, edate):
 def shinhan(sdate, edate):
     out, key = [], ""
     cut = sdate.replace("-", "")
-    for _ in range(15):
+    for _ in range(40):
         j = _req("https://m.shinhansec.com/mweb/api/invt/shrh/ishrhShrhList", as_json=True,
                  headers={"Referer": "https://m.shinhansec.com/mweb/invt/shrh/ishrh1001"},
                  json_body={"url": "/mweb/api/invt/shrh/ishrhShrhList", "callbackFun": "ishrh1001.tab1_callbackFun",
@@ -114,13 +126,18 @@ def shinhan(sdate, edate):
 
 def kiwoom(sdate, edate):
     url = "https://bbn.kiwoom.com/research/SResearchCRListAjax"
-    j = _req(url, as_json=True, headers={"Referer": url},
-             data={"pageNo": 1, "pageSize": 300, "stdate": sdate.replace("-", ""), "eddate": edate.replace("-", ""),
-                   "f_keyField": "", "f_key": "", "_reqAgent": "ajax", "dummyVal": 0})
     out = []
-    for it in j.get("researchList") or []:
-        out.append({"broker": "키움증권", "date": _d(it.get("makeDt")), "title": _t(it.get("titl")), "analyst": _t(it.get("workId")),
-                    "pdf": f"https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb={it.get('rMenuGb','')}&attaFile={it.get('attaFile','')}&makeDt={it.get('makeDt','')}"})
+    for page in range(1, 9):
+        j = _req(url, as_json=True, headers={"Referer": url},
+                 data={"pageNo": page, "pageSize": 300, "stdate": sdate.replace("-", ""), "eddate": edate.replace("-", ""),
+                       "f_keyField": "", "f_key": "", "_reqAgent": "ajax", "dummyVal": 0})
+        items = j.get("researchList") or []
+        for it in items:
+            out.append({"broker": "키움증권", "date": _d(it.get("makeDt")), "title": _t(it.get("titl")), "analyst": _t(it.get("workId")),
+                        "pdf": f"https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb={it.get('rMenuGb','')}&attaFile={it.get('attaFile','')}&makeDt={it.get('makeDt','')}"})
+        if len(items) < 300:
+            break
+        time.sleep(0.4)
     return out
 
 
@@ -195,5 +212,6 @@ def ds(sdate, edate):
     return out
 
 
-SOURCES = [("KB증권", kb), ("NH투자증권", nh), ("신한투자증권", shinhan), ("키움증권", kiwoom),
+# NH는 2026-11-30 기준 빈 응답({})만 돌아와 제외 — 함수는 남겨 둠
+SOURCES = [("KB증권", kb), ("신한투자증권", shinhan), ("키움증권", kiwoom),
            ("미래에셋증권", mirae), ("현대차증권", hmsec), ("DS투자증권", ds)]
