@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 08:01",
+  "updated": "2026-12-02 08:11",
   "domestic": [
     {
       "co": "파마리서치",
@@ -136,6 +136,13 @@
     },
     {
       "co": "에이피알",
+      "title": "올리브영+에이피알 매출 10조 전망...K뷰티 수출 신기록[1분 브리프]",
+      "link": "https://view.asiae.co.kr/article/2026120122210140459",
+      "date": "12/02 08:00",
+      "desc": "MARKET INDEX : Year to date Top3 NEWS ■ K뷰티 수출 신기록…올리브영+에이피알 매출 '10조' 눈앞 ○올리브영 외국인 매출 ○작년보다 석 달 빨리 1조원 ○에이피알 美·英 판로 확대 ■ '마스가' 협력 중소조선..."
+    },
+    {
+      "co": "에이피알",
       "title": "&quot;에이피알, 브랜드501 인수 통해 성장동력 확보&quot;[클릭 e종목]",
       "link": "https://view.asiae.co.kr/article/2026120115002457351",
       "date": "12/02 07:11",
@@ -262,13 +269,6 @@
     },
     {
       "co": "에이피알",
-      "title": "K뷰티 수출 신기록…올리브영+에이피알 매출 '10조' 눈앞",
-      "link": "https://view.asiae.co.kr/article/2026113021324053448",
-      "date": "12/01 08:54",
-      "desc": "메디큐브를 앞세운 에이피알은 매출 3조원, 조선미녀를 운영하는 구다이글로벌은 2조원 돌파가... 에이피알 매출 3조, 구다이글로벌 2조 들파 관세청에 따르면 올해 1월1일부터 11월19일까지 한국 화장품 수출액은..."
-    },
-    {
-      "co": "에이피알",
       "title": "에이피알, 서구권 찍고 신사업 확장…내년 이익 체력 '레벨업'",
       "link": "https://www.fnnews.com/news/202612010848222569",
       "date": "12/01 08:52",
@@ -390,5 +390,27 @@
       "desc": "제품 '쥬브아셀'의 누적 사용량 1000시린지 달성을 기념해 바임(VAIM)으로부터 인증패를 받았다고 밝혔다.... 한 쥬브아셀을 진료에 활용하며 관련 임상 경험을 축적해 왔다. 쥬브아셀은 인체 진피에서 유래한 무세포..."
     }
   ],
-  "foreign": []
+  "foreign": [
+    {
+      "co": "Galderma",
+      "title": "L'Oreal not interested in taking over all of Galderma, says CFO - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNekdiNUlSMVc2S2F0bHlXYlpGOGlfWUI2UGxXUlZRN3lleFZpMUNnVTcwRmoxLUZ0ZDUwU3RxRmt6N1dtOU1SWDZqdllReHN3YmVONkpxbzFHLXVuLXZMQkprRTAwdG52NmdYSHd2T043RkhWTjg3eEpTRWhRV25FYlBKakhJVnEwWTViTVN4OTJFWDM0VWhtaDgwNzJMdVdBc0RpRFZzTFRFczlnVm5YdWdocjdtSzQ?oc=5",
+      "date": "12/01 21:00",
+      "desc": "L'Oreal not interested in taking over all of Galderma, says CFO&nbsp;&nbsp;Reuters"
+    },
+    {
+      "co": "Galderma",
+      "title": "Does Galderma’s ZO Acquisition Signal Surge in Dermocosmetics M&A? - WWD",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeTVGZkZubVV4XzQzWmlMQW1FUkQ1b0RxVUJoZ3NtQXg3N0JORWZ5dlB1MWVUXzcwRUs3eFlGUmZrdEswYzMwYkNfY2FJYk1Kb0VyaGdPaG9JOG1ndzQ4UE93ZFZsYjloajVqalZXWlAwS096RS1UeG82bThMaGs3TlQyY0x5Z25PS1owaF9zbFNhajZ0UUl0TUZISk1KdXVfbHV2NDhWbGVsY0xvU1BZZzlkRQ?oc=5",
+      "date": "12/01 05:02",
+      "desc": "Does Galderma’s ZO Acquisition Signal Surge in Dermocosmetics M&amp;A?&nbsp;&nbsp;WWD"
+    },
+    {
+      "co": "Galderma",
+      "title": "L'Oreal rules out full Galderma takeover as it focuses on aesthetics stake - Traders Union",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTGx0dW1SdV9xdlBfSFduaVZGbGQxN185TlVmcktxdFlQT05LR0FpU3NuWUFhOUR4enBmalBZT0VHQzJQUEtHRGRnWlhkWHJBTnZEeWpOLVhHeW1lOWVFeGhEQm94dEZSYzhtR2VkWmZzZmxmR3lzQmRiUVFjTG1jVnF5YXR0Vm9Lbl9oTElCVmc3RXM?oc=5",
+      "date": "12/01 15:55",
+      "desc": "L'Oreal rules out full Galderma takeover as it focuses on aesthetics stake&nbsp;&nbsp;Traders Union"
+    }
+  ]
 }
