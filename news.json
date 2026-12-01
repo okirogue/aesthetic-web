@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-01 16:15",
+  "updated": "2026-12-01 16:25",
   "domestic": [
     {
       "co": "파마리서치",
-      "title": "한국 대표 코스닥기업 한자리에…파마리서치, '제18회 대한민국코스닥...",
+      "title": "한국 대표 코스닥기업 한자리에…파마리서치, 국무총리상 수상",
       "link": "https://www.etoday.co.kr/news/view/2655403",
       "date": "12/01 16:14",
       "desc": "최고상인 국무총리상은 ㈜파마리서치가 수상의 영예를 안았다. 파마리서치는 재생의학 기술을 기반으로 자가 재생 촉진제인 PDRN 및 PN 중심의 의료기기·화장품·의약품을 연구·제조 및 판매하는 기업이다. 특히..."
@@ -31,17 +31,17 @@
     },
     {
       "co": "파마리서치",
-      "title": "파마리서치, 코스닥대상 국무총리상…올해 최고 코스닥 기업",
-      "link": "https://www.mt.co.kr/stock/2026/12/01/2026120110440596787",
-      "date": "12/01 15:00",
-      "desc": "올해 코스닥 시장을 가장 빛낸 상장사로 의료기기 및 화장품 기업 파마리서치가 선정됐다. 코스닥협회는 1일 서울 여의도 한국거래소에서 '제18회 대한민국 코스닥대상' 시상식을 열었다. 올해는 기술력과 성장 가능성을..."
-    },
-    {
-      "co": "파마리서치",
       "title": "제18회 대한민국코스닥대상 국무총리상에 파마리서치",
       "link": "https://www.yna.co.kr/view/AKR20261201119000008?input=1195m",
       "date": "12/01 15:00",
       "desc": "코스닥협회는 제18회 대한민국코스닥대상 최고상인 국무총리상 수상기업으로 파마리서치를 선정했다고 1일 밝혔다. 대한민국코스닥대상은 코스닥협회와 중소벤처기업부가 공동으로 수여하는 상으로 2022년..."
+    },
+    {
+      "co": "파마리서치",
+      "title": "파마리서치, 코스닥대상 국무총리상…올해 최고 코스닥 기업",
+      "link": "https://www.mt.co.kr/stock/2026/12/01/2026120110440596787",
+      "date": "12/01 15:00",
+      "desc": "올해 코스닥 시장을 가장 빛낸 상장사로 의료기기 및 화장품 기업 파마리서치가 선정됐다. 코스닥협회는 1일 서울 여의도 한국거래소에서 '제18회 대한민국 코스닥대상' 시상식을 열었다. 올해는 기술력과 성장 가능성을..."
     },
     {
       "co": "파마리서치",
@@ -501,13 +501,5 @@
       "desc": "제품 '쥬브아셀'의 누적 사용량 1000시린지 달성을 기념해 바임(VAIM)으로부터 인증패를 받았다고 밝혔다.... 한 쥬브아셀을 진료에 활용하며 관련 임상 경험을 축적해 왔다. 쥬브아셀은 인체 진피에서 유래한 무세포..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "Does Galderma’s ZO Acquisition Signal Surge in Dermocosmetics M&A? - WWD",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeTVGZkZubVV4XzQzWmlMQW1FUkQ1b0RxVUJoZ3NtQXg3N0JORWZ5dlB1MWVUXzcwRUs3eFlGUmZrdEswYzMwYkNfY2FJYk1Kb0VyaGdPaG9JOG1ndzQ4UE93ZFZsYjloajVqalZXWlAwS096RS1UeG82bThMaGs3TlQyY0x5Z25PS1owaF9zbFNhajZ0UUl0TUZISk1KdXVfbHV2NDhWbGVsY0xvU1BZZzlkRQ?oc=5",
-      "date": "12/01 05:02",
-      "desc": "Does Galderma’s ZO Acquisition Signal Surge in Dermocosmetics M&amp;A?&nbsp;&nbsp;WWD"
-    }
-  ]
+  "foreign": []
 }
