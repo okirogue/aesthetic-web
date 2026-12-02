@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 18:26",
+  "updated": "2026-12-02 18:36",
   "domestic": [
     {
       "co": "파마리서치",
@@ -255,17 +255,17 @@
     },
     {
       "co": "에이피알",
-      "title": "[에이피알의 두 엔진] ① 인류 노화 방지 꿈 첫 발…에이피알 의료용 디...",
-      "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612011052071290406",
-      "date": "12/02 05:40",
-      "desc": "에이피알이 첫 에너지 기반 미용 의료기기(EBD)를 내놓으며 김병훈 대표가 내건 ‘인류 노화 극복’ 구상의... 1일 관련업계에 따르면 에이피알은 고강도 집속초음파(HIFU) 기반 리프팅 장비‘메디큐브 맥스트리’를..."
-    },
-    {
-      "co": "에이피알",
       "title": "[에이피알의 두 엔진] ② K-뷰티 대명사된 메디큐브… 압도적 경쟁력 만...",
       "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612011053113050407",
       "date": "12/02 05:40",
       "desc": "에이피알의 메디큐브는 행사 기간 후반으로 판매량이 늘었다. 행사 첫날 6개였던 세라비의 베스트셀러... 에이피알의 여러 뷰티 브랜드 중에서도 메디큐브가 대표주자가 된 건 명확한 브랜드 메시지 덕이다...."
+    },
+    {
+      "co": "에이피알",
+      "title": "[에이피알의 두 엔진] ① 인류 노화 방지 꿈 첫 발…에이피알 의료용 디...",
+      "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612011052071290406",
+      "date": "12/02 05:40",
+      "desc": "에이피알이 첫 에너지 기반 미용 의료기기(EBD)를 내놓으며 김병훈 대표가 내건 ‘인류 노화 극복’ 구상의... 1일 관련업계에 따르면 에이피알은 고강도 집속초음파(HIFU) 기반 리프팅 장비‘메디큐브 맥스트리’를..."
     },
     {
       "co": "에이피알",
@@ -442,14 +442,6 @@
     },
     {
       "co": "ECM",
-      "kw": "리투오",
-      "title": "휴메딕스, 리투오 판매 확대···내년 영업익 16% 증가 전망",
-      "link": "http://www.finomy.com/news/articleView.html?idxno=268389",
-      "date": "12/01 09:28",
-      "desc": "스킨부스터 리투오의 판매 확대에 힘입어 내년 이익 성장을 재개할 것으로 전망된다. IBK투자증권은... 국내 미용의료 업황 둔화와 상대적으로 낮은 수출 비중, 리투오의 공급 물량과 단가가 제조사 정책의 영향을..."
-    },
-    {
-      "co": "ECM",
       "kw": "쥬브아셀",
       "title": "청담리투의원, ECM 제품 '쥬브아셀' 누적 1000시린지 달성",
       "link": "http://www.bokuennews.com/news/article.html?no=288022",
@@ -460,10 +452,10 @@
   "foreign": [
     {
       "co": "Galderma",
-      "title": "L'Oreal not interested in taking over all of Galderma, says CFO - Reuters",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNekdiNUlSMVc2S2F0bHlXYlpGOGlfWUI2UGxXUlZRN3lleFZpMUNnVTcwRmoxLUZ0ZDUwU3RxRmt6N1dtOU1SWDZqdllReHN3YmVONkpxbzFHLXVuLXZMQkprRTAwdG52NmdYSHd2T043RkhWTjg3eEpTRWhRV25FYlBKakhJVnEwWTViTVN4OTJFWDM0VWhtaDgwNzJMdVdBc0RpRFZzTFRFczlnVm5YdWdocjdtSzQ?oc=5",
-      "date": "12/01 21:00",
-      "desc": "L'Oreal not interested in taking over all of Galderma, says CFO&nbsp;&nbsp;Reuters"
+      "title": "L'Oreal not interested in taking over all of Galderma, says CFO - FashionNetwork France",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMVNqZlFObzFQM2FLbExBT0VJSl9WV29hbWtnTXN2VGJKb1FoX1VzVnVWaU93dFd6a21rc0xSWjRmeHBXbC11R3doQkxfVGdmQnJWT1BVU0lJaU9JVVNNM01LcTlOSUdFWGlpc05pY3hLZmR5TkJKbjhuVHFNNHdDaUhOT0EwdmVZM2VWZnRrMWFSYm5lcWtKRzBIU2tJa256MUZrbXdiZ0VtZnFjbm9v?oc=5",
+      "date": "12/01 15:48",
+      "desc": "L'Oreal not interested in taking over all of Galderma, says CFO&nbsp;&nbsp;FashionNetwork France"
     },
     {
       "co": "Galderma",
@@ -471,6 +463,13 @@
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTGx0dW1SdV9xdlBfSFduaVZGbGQxN185TlVmcktxdFlQT05LR0FpU3NuWUFhOUR4enBmalBZT0VHQzJQUEtHRGRnWlhkWHJBTnZEeWpOLVhHeW1lOWVFeGhEQm94dEZSYzhtR2VkWmZzZmxmR3lzQmRiUVFjTG1jVnF5YXR0Vm9Lbl9oTElCVmc3RXM?oc=5",
       "date": "12/01 15:55",
       "desc": "L'Oreal rules out full Galderma takeover as it focuses on aesthetics stake&nbsp;&nbsp;Traders Union"
+    },
+    {
+      "co": "Galderma",
+      "title": "Galderma stock: L'Oreal rules out full ownership of company - ad-hoc-news.de",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPclBNWFVtZHVtLTJmd3d0Mzd3bDVkRU9TOWY3ejZQNVA5YWJnYmhnUXcwY2ZKVl9lUEx6ZUp5eDVXaDlVQnhCRWxlNWVXMEs3TEZDanM3cVB2Yk93VHF6NVA0Q2VKNm96UU1ZUkNuNm9BUFpVMml0X09yVzhZUThkTlQ5d0E0UDBieWQybXJUNE9BVGdQVXhMZFNRVy1yUnZzU1BoZTBha3FQcDdJNVhsc2NuVHlWby04T2VCTHh3?oc=5",
+      "date": "12/01 16:21",
+      "desc": "Galderma stock: L'Oreal rules out full ownership of company&nbsp;&nbsp;ad-hoc-news.de"
     }
   ]
 }
