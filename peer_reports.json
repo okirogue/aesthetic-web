@@ -4031,11 +4031,91 @@
    ],
    "est_status": "done",
    "fn": "1155193"
+  },
+  {
+   "id": "fn_1156042",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-30",
+   "broker": "삼성증권",
+   "analyst": "정동희",
+   "title": "실적 추이 및 전망",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 450000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1156042"
+  },
+  {
+   "id": "fn_1156066",
+   "co": "휴젤",
+   "code": "145020",
+   "date": "2026-11-30",
+   "broker": "삼성증권",
+   "analyst": "정동희",
+   "title": "실적 추이 및 전망",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 270000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1156066"
+  },
+  {
+   "id": "fn_1156075",
+   "co": "클래시스",
+   "code": "214150",
+   "date": "2026-11-30",
+   "broker": "삼성증권",
+   "analyst": "정동희",
+   "title": "실적 추이 및 전망",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 30000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1156075"
+  },
+  {
+   "id": "fn_1156698",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-11-30",
+   "broker": "대신증권",
+   "analyst": "김다혜",
+   "title": "K-뷰티의 트렌드는 내가 만든다",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 420000,
+   "est": [],
+   "est_status": "unreadable",
+   "src": "fnguide",
+   "fn": "1156698"
+  },
+  {
+   "id": "fn_1155908",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-12-01",
+   "broker": "스터닝밸류리서치",
+   "analyst": "남승종",
+   "title": "북미/유럽 확장에 이어 한한령 해제 수혜기대",
+   "pdf": null,
+   "rating": null,
+   "tp": null,
+   "est": [],
+   "est_status": "na",
+   "src": "fnguide",
+   "fn": "1155908"
   }
  ],
  "last_run": {
   "added": 18,
   "errors": 0
  },
- "fnguide_synced": "2026-11-30"
+ "fnguide_synced": "2026-12-02"
 }
