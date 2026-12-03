@@ -3289,7 +3289,7 @@
    "rating": "매수",
    "tp": 45000,
    "est": [],
-   "est_status": "pending",
+   "est_status": "unreadable",
    "src": "fnguide",
    "fn": "1150459"
   },
@@ -4346,8 +4346,33 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 450000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "실제",
+     "op": 1606,
+     "rev": 7731
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2166,
+     "rev": 9299
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7201,
+     "rev": 30639
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 11594,
+     "rev": 49907
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1156042"
   },
@@ -4362,8 +4387,33 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 270000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "실제",
+     "op": 181,
+     "rev": 975
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 523,
+     "rev": 1377
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1740,
+     "rev": 4899
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2267,
+     "rev": 6107
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1156066"
   },
@@ -4378,8 +4428,33 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 30000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "실제",
+     "op": 270,
+     "rev": 830
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 376,
+     "rev": 1020
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1457,
+     "rev": 3773
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 1694,
+     "rev": 4249
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1156075"
   },
