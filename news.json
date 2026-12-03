@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 14:49",
+  "updated": "2026-12-03 15:09",
   "domestic": [
     {
       "co": "파마리서치",
@@ -147,13 +147,6 @@
       "link": "https://view.asiae.co.kr/article/2026120119565412699",
       "date": "12/02 07:00",
       "desc": "상상인증권은 파마리서치의 목표주가를 기존 57만원에서 50만원으로 12.3% 하향 조정했다. 다만 리쥬란 의료기기 수출 확대와 미국 중심의 화장품 사업 고성장을 바탕으로 중장기 성장 가능성이 여전히 크다고 판단해..."
-    },
-    {
-      "co": "파마리서치",
-      "title": "'리쥬란' 유럽 진출 힘준 파마리서치, 올해 349억 R&amp;D 투자",
-      "link": "https://www.asiatoday.co.kr/kn/view.php?key=20261201010000337",
-      "date": "12/02 06:00",
-      "desc": "손지훈 파마리서치 대표가 주력 제품 '리쥬란'의 해외 판매국을 늘리기 위해 현지 품목허가에 투자를 확대하고 있다. 파마리서치가 올 들어 9개월간 연구개발(R&amp;D)에 쓴 돈은 349억원으로 지난해 연간 지출의 94%에..."
     },
     {
       "co": "휴젤",
@@ -310,14 +303,6 @@
       "desc": "김정아 기자 | 엘앤씨바이오가 인체 진피 유래 세포외기질(ECM) 이식재 ‘리투오(Re2O)’의 뉴질랜드 현지 등록을 마치고 오세아니아 시장 진출에 나선다. 엘앤씨바이오(회장 이환철)는 리투오의 뉴질랜드 현지 등록..."
     },
     {
-      "co": "리쥬란",
-      "kw": "리쥬란",
-      "title": "강릉서 시작된 재생의학, 글로벌 스킨부스터 시장 개척한 '리쥬란'",
-      "link": "https://www.bosa.co.kr/news/articleView.html?idxno=3017812",
-      "date": "12/02 06:00",
-      "desc": "바로 파마리서치의 '리쥬란(REJURAN)'이다. 지난 2014년 출시된 리쥬란은 연어 유래 폴리뉴클레오타이드(PN)를 주성분으로 성인의 안면부 주름을 일시적으로 개선하는 목적으로 품목허가를 받은 의료기기다. 리쥬란이 국내..."
-    },
-    {
       "co": "ECM",
       "kw": "리투오",
       "title": "[V차트] 휴메딕스, '리투오' 판매 호조...이익 성장 본격화",
@@ -334,13 +319,5 @@
       "desc": "프로듀스의원 김경윤 원장이 셀르디엠B(CellREDM B)를 활용한 부위별 적용 전략과 임상 경험을 설명하고 있다 프로듀스의원 김경윤 원장이 최근 대전에서 열린 'CellECT(CellREDM Expert Clinical Training)'에 연자로 참여해..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "L’Oréal Is Not Interested in Taking Over Galderma - Beauty Packaging",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMHFxMXRpSUZWOUV6S09LMGJOYi10NjIzNEhtRVFuNy1WTF93bVFqem5EUWlYaUVPQmloaV92Yl93aE1La1ExM0ZVQU54cWhCazU5OHY0aGY3R1JRVzF6QkI5Nmxic3ctSE5hbDlmcS12eVFGTGZ5V29Ba2h0M0w5M2tFVm5kQjRmMnZqb2NqMi03Y3J5MkRlOEVqUQ?oc=5",
-      "date": "12/02 15:58",
-      "desc": "L’Oréal Is Not Interested in Taking Over Galderma&nbsp;&nbsp;Beauty Packaging"
-    }
-  ]
+  "foreign": []
 }
