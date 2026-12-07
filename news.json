@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 19:01",
+  "updated": "2026-12-07 19:11",
   "domestic": [
     {
       "co": "파마리서치",
@@ -355,5 +355,20 @@
       "desc": "최근에는 엘앤씨바이오가 인체 피부 유래 ECM을 활용한 '리투오'를 선보이며 피부 주입형 미용의료 시장에서 새로운 성장 후보로 주목을 받고 있다. 리투오는 후발주자임에도 불구하고 출시 이후 매출 규모를 빠르게..."
     }
   ],
-  "foreign": []
+  "foreign": [
+    {
+      "co": "Galderma",
+      "title": "Galderma CEO Flemming Ørnskov Pursues a $1.5 Billion Deal to Reach More Med Spas - Observer",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOUtBQThhSUdvdlJ0UVhBdFg2RTh0U2pIVl9Oc3VadnFPRVRzekdhb1RPTWlPRi1kSXR2RkJWRTJ4S1F0LVZQUzZHX01TZjgtWnFOc1dKTnBqcUhKVlYtNmx6UkZuX3pjbnRQYkZLTVRvbVJzbk9rRFNQWHdkemV2bDJkUHctNEpHNzdR?oc=5",
+      "date": "12/06 22:40",
+      "desc": "Galderma CEO Flemming Ørnskov Pursues a $1.5 Billion Deal to Reach More Med Spas&nbsp;&nbsp;Observer"
+    },
+    {
+      "co": "Galderma",
+      "title": "Weekly Recap: Jefferies lifts target and Galderma buyout ruled out - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTGVXU051SWNtY3hpeEN4V3FKdHhtdjRMT2Fwc25RYm1ENXpjT3FwN2FXeXppb0Q3VzRNLTVEeGY3ZC1qaURsS191VUhkNzRkZ003Sno3VDU1emI0RkltSG9ETlRZdm1wMnNNRWVTLWFCOTl3MWZOcjR6SUs1QkV3QzJYeUlDaUN2YU5YWmlnVUdYRUhvcEtiMEVZa1QwSFdsYlh1dkJTNFRoRDBhaE5HZkNEVUMtMm9idThpNTZ4VXNhTFZfVkE?oc=5",
+      "date": "12/07 05:00",
+      "desc": "Weekly Recap: Jefferies lifts target and Galderma buyout ruled out&nbsp;&nbsp;TradingView"
+    }
+  ]
 }
