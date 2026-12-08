@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 19:40",
+  "updated": "2026-12-08 19:51",
   "domestic": [
     {
       "co": "파마리서치",
@@ -175,20 +175,6 @@
       "link": "https://www.newsis.com/view/NISX20261207_0003898429",
       "date": "12/07 11:19",
       "desc": "휴젤이 올해 국내 의료진을 대상으로 한 전국 순회 학술 프로그램을 마무리했다. 휴젤은 'H.E.L.F. ACT in Region'을 4회에 걸쳐 마무리했다고 7일 밝혔다. 지난 5월 부산을 시작으로 서울, 인천에서 진행해 지난 5일..."
-    },
-    {
-      "co": "휴젤",
-      "title": "휴젤, 전국 4개 도시 순회 에스테틱 학술 프로그램 마무리",
-      "link": "https://www.etoday.co.kr/news/view/2657625",
-      "date": "12/07 10:46",
-      "desc": "것” 휴젤은 올해 국내 의료진을 대상으로 한 전국 순회 학술 프로그램 ‘H.E.L.F. ACT in Region’을... 총 4회에 걸쳐 국내 의료진 200여명이 참석해 휴젤 제품을 활용한 임상 경험을 나눴다. 휴젤에 따르면 이 프로그램은..."
-    },
-    {
-      "co": "휴젤",
-      "title": "휴젤, 2026년 'H.E.L.F. ACT in Region' 대전 행사로 마무리",
-      "link": "http://www.bokuennews.com/news/article.html?no=288265",
-      "date": "12/07 10:44",
-      "desc": "휴젤이 지난 5일 진행된 대전 행사를 마지막으로 올해 'H.E.L.F. ACT in Region'을 마무리했다. 지역별 학술 정보 접근 격차를 줄이고 복합 시술 노하우를 나누기 위해 휴젤이 추진한 전국 순회 학술 프로그램 'H.E.L.F. ACT in..."
     },
     {
       "co": "클래시스",
@@ -417,20 +403,5 @@
       "desc": "최근에는 엘앤씨바이오가 인체 피부 유래 ECM을 활용한 '리투오'를 선보이며 피부 주입형 미용의료 시장에서 새로운 성장 후보로 주목을 받고 있다. 리투오는 후발주자임에도 불구하고 출시 이후 매출 규모를 빠르게..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Allergan",
-      "title": "100826 Allergan Aesthetics - NBC4 WCMH-TV",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1BSl9adHZwVEFXVnNESl9UUWVqSXlaWlYxWEVtVXBDc0dISVpxVWlwaTVHWU5NTUdDN2JkcjF3Z21aTFB3blZVNnFiRUxwU2JMOFQzS3pUeUZpUDY5MzNhcWZJMVZzN2NmN0VSUE9QREJzZw?oc=5",
-      "date": "12/08 07:02",
-      "desc": "100826 Allergan Aesthetics&nbsp;&nbsp;NBC4 WCMH-TV"
-    },
-    {
-      "co": "Merz Aesthetics",
-      "title": "Merz Aesthetics Korea’s Find Me Campaign Completes 17-Kilometer Chiang Mai International Trail Running Challenge - 헬스조선",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOEh4ZmdHalhtT2x1V3VkcDh0cmlRelhtOXR1NnpSTVlvTzU3Z1N1SURQZFBrVFdTOVkwLW9PTHhFc2VPVk9jUkxTdG5fNnZ5UzhKSklMcUVIa3dDaGhjSnM0cXZIX1NpWFBUcjBrelluLXVwLUxZcUV4YXJXbVlTOUpFTFY2cTUzMWc?oc=5",
-      "date": "12/08 01:06",
-      "desc": "Merz Aesthetics Korea’s Find Me Campaign Completes 17-Kilometer Chiang Mai International Trail Running Challenge&nbsp;&nbsp;헬스조선"
-    }
-  ]
+  "foreign": []
 }
