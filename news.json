@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 17:00",
+  "updated": "2026-12-14 17:10",
   "domestic": [
     {
       "co": "파마리서치",
@@ -213,6 +213,13 @@
     },
     {
       "co": "엘앤씨바이오",
+      "title": "엘앤씨바이오, 리투오 흥행 속 증산 지연···공급능력 과제",
+      "link": "https://www.sisajournal-e.com/news/articleView.html?idxno=425777",
+      "date": "12/14 17:00",
+      "desc": "엘앤씨바이오의 인체조직 기반 스킨부스터 리투오의 생산능력 확대 시점이 내년으로 넘어갔다. 당초 지난달까지 월 15만개 수준으로 확대할 계획이었지만 현재 월 8만개 수준에 머물러 있다. 미국 등 해외 시장 공략을..."
+    },
+    {
+      "co": "엘앤씨바이오",
       "title": "엘앤씨바이오, 코리아 더마서 '리투오' 연구 성과 공유",
       "link": "https://www.rapportian.com/news/articleView.html?idxno=243636",
       "date": "12/14 16:48",
@@ -266,15 +273,15 @@
       "link": "http://www.bokuennews.com/news/article.html?no=288596",
       "date": "12/13 21:14",
       "desc": "신상성형외과 이영재 원장의 피부 ECM에 대한 학술 강의(사진제공/엘앤씨바이오) 엘앤씨바이오가 해외 의료진을 대상으로 피부 ECM(세포외기질) 기술과 임상 노하우를 공유하며 글로벌 학술 네트워크 확대에 나섰다...."
-    },
-    {
-      "co": "ECM",
-      "kw": "리투오",
-      "title": "엘앤씨바이오, 리투오 흥행 속 증산 지연···공급능력 과제",
-      "link": "https://www.sisajournal-e.com/news/articleView.html?idxno=425777",
-      "date": "12/14 17:00",
-      "desc": "엘앤씨바이오의 인체조직 기반 스킨부스터 리투오의 생산능력 확대 시점이 내년으로 넘어갔다. 당초... 14일 관련업계에 따르면 엘앤씨바이오는 리투오 생산능력을 월 13만~15만개로 확대하기 위해 생산시설과 설비를..."
     }
   ],
-  "foreign": []
+  "foreign": [
+    {
+      "co": "Merz Aesthetics",
+      "title": "Dr. So You Lee Represents South Korea at the 2026 Merz Aesthetics Expert Summit as an Ultherapy PRIME KOL - Businesskorea",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9DT29kYnNvMF9lZG8tSDB3eXJQTlJhbC1OVjlaRlpsVmMwbWFjZmwtOVIxaUNCTkhUUHVTaERLU3locXM2ZmdsNkZpeHhiNkV0WmhQYnFUcTI0dEs1VlNBazhXQ0xqeUFBS09SUTNUM21LM0tN?oc=5",
+      "date": "12/14 07:47",
+      "desc": "Dr. So You Lee Represents South Korea at the 2026 Merz Aesthetics Expert Summit as an Ultherapy PRIME KOL&nbsp;&nbsp;Businesskorea"
+    }
+  ]
 }
