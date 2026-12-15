@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 16:55",
+  "updated": "2026-12-15 17:06",
   "domestic": [
     {
       "co": "파마리서치",
@@ -185,6 +185,13 @@
     },
     {
       "co": "에이피알",
+      "title": "에이피알, '메디큐브 맥스트리' 기술 공개…5년간 1만대 판매 목표",
+      "link": "https://www.mdtoday.co.kr/news/articleView.html?idxno=631708",
+      "date": "12/15 16:58",
+      "desc": "에이피알이 첫 미용 의료기기 '메디큐브 맥스트리(MAXTRI)'를 앞세워 전문 의료기기 시장 공략을 본격화한다. 에이피알은 15일 서울 송파구 롯데월드타워에서 메디큐브 맥스트리 기자간담회를 열고 제품의 주요 기술과 임상..."
+    },
+    {
+      "co": "에이피알",
       "title": "홈뷰티 넘어 병원으로…에이피알, 미용 의료기기 시장 출사표",
       "link": "https://www.edaily.co.kr/News/Read?newsId=04126246645678848&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
       "date": "12/15 16:55",
@@ -262,13 +269,6 @@
     },
     {
       "co": "에이피알",
-      "title": "[현장] 에이피알 &quot;메디큐브 맥스트리, 5년간 누적 1만대 목표&quot;",
-      "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=894253",
-      "date": "12/15 16:16",
-      "desc": "에이피알이 자체 기술로 개발한 첫 미용 의료기기 '메디큐브 맥스트리'를 앞세워 5년간 누적 1만대 판매를... 신재하 에이피알 부대표가 15일 서울 롯데월드타워에서 열린 '메디큐브 맥스트리' 기자간담회에서 의료기기..."
-    },
-    {
-      "co": "에이피알",
       "title": "홈 뷰티에서 의료기기 뛰어든 에이피알…다음 승부수는 '맥스트리' [현장...",
       "link": "https://www.sisaon.co.kr/news/articleView.html?idxno=206957",
       "date": "12/15 16:00",
@@ -301,6 +301,13 @@
       "link": "http://www.sisacast.kr/news/articleView.html?idxno=103208",
       "date": "12/15 15:22",
       "desc": "사진=에이피알  에이피알은 첫 미용 의료기기 '메디큐브 맥스트리(MAXTRI)'의 기술적 경쟁력과 중장기 사업 비전을 기자간담회를 통해 공개하는 행사를 가졌다고 15일 밝혔다. 이날 에이피알은 글로벌 EBD(Energy-Based Device)..."
+    },
+    {
+      "co": "에이피알",
+      "title": "신재하 에이피알 부대표 &quot;맥스트리 혁신의 시작…향후 1만대 판매 목표...",
+      "link": "https://www.newspost.kr/news/articleView.html?idxno=228494",
+      "date": "12/15 15:06",
+      "desc": "앞으로 다양한 뷰티 기술을 구현하는 기반으로 발전시켜 나가겠다.&quot; 신재하 에이피알 부대표는 15일 서울 송파구 롯데월드타워에서 열린 메디큐브 맥스트리 기자간담회에서 이같이 밝혔다. 간담회에서는 에이피알의 첫..."
     },
     {
       "co": "에이피알",
@@ -346,17 +353,17 @@
     },
     {
       "co": "에이피알",
-      "title": "[돋보기] 메디컬 뷰티 시장 도전장 낸 에이피알",
-      "link": "https://www.econovill.com/news/articleView.html?idxno=760887",
-      "date": "12/15 14:26",
-      "desc": "K뷰티 대장주 에이피알이 화장품, 홈 뷰티 디바이스와 함께 또 다른 핵심 성장축으로 에너지 기반 미용... 에이피알은 첫 EBD '메디큐브 맥스트리(medicube MAXTRI)' 론칭을 기념해 12월 15일 롯데월드타워에서..."
-    },
-    {
-      "co": "에이피알",
       "title": "뷰티 디바이스로 키운 에이피알, 의료기기 진출…5년 내 1만대 목표",
       "link": "https://www.mk.co.kr/article/12234611",
       "date": "12/15 14:26",
       "desc": "기업 에이피알이 가정용 뷰티 디바이스에 이어 전문 미용 의료기기 시장 공략에 나선다. 자체 연구개발(R&amp;D)... 에이피알은 15일 서울 송파구 롯데월드타워에서 기자간담회를 열고 맥스트리의 기술적 특징과 중장기 사업..."
+    },
+    {
+      "co": "에이피알",
+      "title": "[돋보기] 메디컬 뷰티 시장 도전장 낸 에이피알",
+      "link": "https://www.econovill.com/news/articleView.html?idxno=760887",
+      "date": "12/15 14:26",
+      "desc": "K뷰티 대장주 에이피알이 화장품, 홈 뷰티 디바이스와 함께 또 다른 핵심 성장축으로 에너지 기반 미용... 에이피알은 첫 EBD '메디큐브 맥스트리(medicube MAXTRI)' 론칭을 기념해 12월 15일 롯데월드타워에서..."
     },
     {
       "co": "에이피알",
