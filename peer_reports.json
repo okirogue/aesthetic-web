@@ -4489,11 +4489,59 @@
    "est_status": "na",
    "src": "fnguide",
    "fn": "1155908"
+  },
+  {
+   "id": "fn_1157473",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-12-07",
+   "broker": "IBK투자증권",
+   "analyst": "조경진, 고혁진",
+   "title": "외형 성장에 더해지는 사업 포트폴리오 확장",
+   "pdf": null,
+   "rating": "매수",
+   "tp": 500000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1157473"
+  },
+  {
+   "id": "fn_1157504",
+   "co": "한스바이오메드",
+   "code": "042520",
+   "date": "2026-12-07",
+   "broker": "상상인증권",
+   "analyst": "하태기",
+   "title": "2027년에도 성장은 이어질 전망",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 27000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1157504"
+  },
+  {
+   "id": "fn_1158125",
+   "co": "에이피알",
+   "code": "278470",
+   "date": "2026-12-08",
+   "broker": "유안타증권",
+   "analyst": "이승은",
+   "title": "브랜드·사업·채널, 세 갈래 확장",
+   "pdf": null,
+   "rating": "BUY",
+   "tp": 435000,
+   "est": [],
+   "est_status": "pending",
+   "src": "fnguide",
+   "fn": "1158125"
   }
  ],
  "last_run": {
   "added": 18,
   "errors": 0
  },
- "fnguide_synced": "2026-12-03"
+ "fnguide_synced": "2026-12-16"
 }
