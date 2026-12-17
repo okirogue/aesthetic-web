@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 18:13",
+  "updated": "2026-12-17 18:23",
   "domestic": [
     {
       "co": "파마리서치",
@@ -387,13 +387,6 @@
       "desc": "에이피알은 스킨케어 브랜드 닥터멜락신 운영사인 '브랜드501'의 지분 약 87%를 확보해 연결 자회사로 편입, 글로벌 시장공략을 강화할 계획이다.  메디큐브를 운영하는 에이피알이 스킨케어 브랜드 '닥터멜락신..."
     },
     {
-      "co": "에이피알",
-      "title": "해외 재고에 묶인 돈…에이피알, 호실적에도 2천300억 빚낸 이유",
-      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449804",
-      "date": "12/16 09:14",
-      "desc": "나선 에이피알[278470]이 인수 대금을 넘어 운영자금까지 총 2천300억 원의 단기차입을 일으킨다. 무차입... 인수 주체인 에이피알과 피인수 기업인 닥터멜락신 운영사 브랜드501 모두 역대급 실적을 경신하는 와중에..."
-    },
-    {
       "co": "엘앤씨바이오",
       "title": "엘앤씨바이오, 피부 ECM 생산시설 대폭 확충…&quot;글로벌 시장 공략&quot;",
       "link": "https://www.mkhealth.co.kr/news/articleView.html?idxno=81283",
@@ -402,17 +395,17 @@
     },
     {
       "co": "한스바이오메드",
-      "title": "[더벨]한스바이오메드, 에이템즈 2상 연내 추진…독자 상장 구상",
-      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612151317315720104168",
-      "date": "12/17 07:02",
-      "desc": "한스바이오메드 관계사 에이템즈가 골관절염 치료제의 임상개발 단계를 높인다. 동종 태아 연골 유래 세포를 기반으로 개발 중인 치료제 '에이페이스트-씨(A-Paste-C)'의 임상 1상을 마치고 임상시험 결과보고서(CSR)를..."
-    },
-    {
-      "co": "한스바이오메드",
       "title": "[더벨]한스바이오메드, 장남 이사회 진입…자회사 정상화 과제",
       "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612150924321480105595",
       "date": "12/17 07:02",
       "desc": "한스바이오메드 창업주 황호찬 회장의 장남인 황덕구 한스파마 대표가 모회사 이사회에 합류한다. 한스바이오메드 IR팀장과 한스파마 사내이사를 거쳐 올해 1월 자회사 대표에 오른 지 약 1년 만이다. 황 대표는..."
+    },
+    {
+      "co": "한스바이오메드",
+      "title": "[더벨]한스바이오메드, 에이템즈 2상 연내 추진…독자 상장 구상",
+      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612151317315720104168",
+      "date": "12/17 07:02",
+      "desc": "한스바이오메드 관계사 에이템즈가 골관절염 치료제의 임상개발 단계를 높인다. 동종 태아 연골 유래 세포를 기반으로 개발 중인 치료제 '에이페이스트-씨(A-Paste-C)'의 임상 1상을 마치고 임상시험 결과보고서(CSR)를..."
     },
     {
       "co": "리쥬란",
@@ -439,5 +432,13 @@
       "desc": "여러 성분 가운데 최근 활용도가 높아지는 것이 리투오다. 리투오는 인체 유래 무세포 동종진피(hADM)를 활용한 스킨부스터로, 콜라겐•엘라스틴처럼 진피를 이루는 세포외기질(ECM) 성분을 담고 있는 것으로 알려져 있다...."
     }
   ],
-  "foreign": []
+  "foreign": [
+    {
+      "co": "Galderma",
+      "title": "Galderma poll finds patients, HCPs want long-lasting, natural-looking anti-wrinkle results - marketscreener.com",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNemVvMTlNNW96NjNCeDVBczdDd28zZ3pFVGVvcU00Tk1XLVNmcmN1RTZJdTNSQ1NBY21CM2ppcGQ3N3dKUlpyeTAweExvUWFwU1hkVlJ3N0szdVAxLWl0clJfVEJSZUxNQ1hvYk5Wc1ZvbXNETTdMTGhpc0diRFFmckxsYkFacGpGZVIzdU53QjdlcmF6RTBTa1RHUkRnYzFPbmlycWpSWlJHa3R1NVVVUTVDQjNhWGZ2MmVHSEdrT1JJUWlucmwyV2xSdDlJRUpabjVZWVdFa3Y?oc=5",
+      "date": "12/16 14:33",
+      "desc": "Galderma poll finds patients, HCPs want long-lasting, natural-looking anti-wrinkle results&nbsp;&nbsp;marketscreener.com"
+    }
+  ]
 }
