@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 09:51",
+  "updated": "2026-12-17 10:01",
   "domestic": [
     {
       "co": "파마리서치",
@@ -332,6 +332,13 @@
     },
     {
       "co": "에이피알",
+      "title": "에이피알·코스맥스도 花色… K-뷰티 해외 성장 기대 확산",
+      "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=515099",
+      "date": "12/17 10:00",
+      "desc": "에이피알과 아모레퍼시픽 등 주요 기업의 주가 흐름도 업종 전반의 상승 분위기를 뒷받침하고 있다.... 브랜드와 뷰티테크 분야에서는 에이피알이 2.19% 상승한 30만3500원에 거래되고 있다. 글로벌 시장에서 메디큐브 등..."
+    },
+    {
+      "co": "에이피알",
       "title": "K뷰티 대장주 에이피알, 33조 의료기기 시장 노리는 이유는 [이슈파이팅...",
       "link": "https://news.mtn.co.kr/article/2026121708475012459",
       "date": "12/17 08:48",
@@ -409,17 +416,17 @@
     },
     {
       "co": "한스바이오메드",
-      "title": "[더벨]한스바이오메드, 에이템즈 2상 연내 추진…독자 상장 구상",
-      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612151317315720104168",
-      "date": "12/17 07:02",
-      "desc": "한스바이오메드 관계사 에이템즈가 골관절염 치료제의 임상개발 단계를 높인다. 동종 태아 연골 유래 세포를 기반으로 개발 중인 치료제 '에이페이스트-씨(A-Paste-C)'의 임상 1상을 마치고 임상시험 결과보고서(CSR)를..."
-    },
-    {
-      "co": "한스바이오메드",
       "title": "[더벨]한스바이오메드, 장남 이사회 진입…자회사 정상화 과제",
       "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612150924321480105595",
       "date": "12/17 07:02",
       "desc": "한스바이오메드 창업주 황호찬 회장의 장남인 황덕구 한스파마 대표가 모회사 이사회에 합류한다. 한스바이오메드 IR팀장과 한스파마 사내이사를 거쳐 올해 1월 자회사 대표에 오른 지 약 1년 만이다. 황 대표는..."
+    },
+    {
+      "co": "한스바이오메드",
+      "title": "[더벨]한스바이오메드, 에이템즈 2상 연내 추진…독자 상장 구상",
+      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612151317315720104168",
+      "date": "12/17 07:02",
+      "desc": "한스바이오메드 관계사 에이템즈가 골관절염 치료제의 임상개발 단계를 높인다. 동종 태아 연골 유래 세포를 기반으로 개발 중인 치료제 '에이페이스트-씨(A-Paste-C)'의 임상 1상을 마치고 임상시험 결과보고서(CSR)를..."
     },
     {
       "co": "리쥬란",
@@ -438,13 +445,5 @@
       "desc": "대표적으로 무세포 동종진피(hADM)를 원료로 하는 스킨부스터 ‘셀르디엠(CellREDM)’이 있다. 비티큐의원 이원철 대표원장은 “피부 노화는 주름이나 탄력 저하처럼 눈에 보이는 변화만으로 판단하기 어렵다”며..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "Galderma poll finds patients, HCPs want long-lasting, natural-looking anti-wrinkle results - marketscreener.com",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNemVvMTlNNW96NjNCeDVBczdDd28zZ3pFVGVvcU00Tk1XLVNmcmN1RTZJdTNSQ1NBY21CM2ppcGQ3N3dKUlpyeTAweExvUWFwU1hkVlJ3N0szdVAxLWl0clJfVEJSZUxNQ1hvYk5Wc1ZvbXNETTdMTGhpc0diRFFmckxsYkFacGpGZVIzdU53QjdlcmF6RTBTa1RHUkRnYzFPbmlycWpSWlJHa3R1NVVVUTVDQjNhWGZ2MmVHSEdrT1JJUWlucmwyV2xSdDlJRUpabjVZWVdFa3Y?oc=5",
-      "date": "12/16 14:33",
-      "desc": "Galderma poll finds patients, HCPs want long-lasting, natural-looking anti-wrinkle results&nbsp;&nbsp;marketscreener.com"
-    }
-  ]
+  "foreign": []
 }
