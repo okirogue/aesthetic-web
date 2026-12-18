@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 15:57",
+  "updated": "2026-12-18 16:07",
   "domestic": [
     {
       "co": "파마리서치",
@@ -261,13 +261,6 @@
       "desc": "사진=각사 제공  한스바이오메드 창업주 황호찬 사내이사가 임기 만료로 이사회에서 물러나고, 장남인 황덕구 한스파마 대표이사가 그 자리를 채운다. 창업 2세가 본사 경영 참여에 나선 가운데 완전자본잠식에 빠진..."
     },
     {
-      "co": "한스바이오메드",
-      "title": "[더벨]한스바이오메드, 에이템즈 2상 연내 추진…독자 상장 구상",
-      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612151317315720104168",
-      "date": "12/17 07:02",
-      "desc": "한스바이오메드 관계사 에이템즈가 골관절염 치료제의 임상개발 단계를 높인다. 동종 태아 연골 유래 세포를 기반으로 개발 중인 치료제 '에이페이스트-씨(A-Paste-C)'의 임상 1상을 마치고 임상시험 결과보고서(CSR)를..."
-    },
-    {
       "co": "리쥬란",
       "kw": "리쥬란",
       "title": "[이슈플러스] 리쥬란·리투오 시장 쟁탈전…법적 분쟁에 규제 변수",
@@ -292,13 +285,5 @@
       "desc": "여러 성분 가운데 최근 활용도가 높아지는 것이 리투오다. 리투오는 인체 유래 무세포 동종진피(hADM)를 활용한 스킨부스터로, 콜라겐•엘라스틴처럼 진피를 이루는 세포외기질(ECM) 성분을 담고 있는 것으로 알려져 있다...."
     }
   ],
-  "foreign": [
-    {
-      "co": "Allergan",
-      "title": "M&A Update: Federal Court Decision In Allergan Control Battle Raises Serious Questions For New Takeover Technique - Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxORUNCZDNIc21aSXVaVXEza3BKLXJubTVZQ3h5ZUZFTE5DWW50Ykw3SHd1Y1d2NHV1VkZFam54S2VqSDRJX2lyZG5NYzFIMlFSbno5c2xvVmxpZVhTc2gwUjFZQTRpSTVvZXg5a0NpR1R1cEprSGx0Tk4tMEVLcV9TQVJCdjFNVi16TXVNd2ZRSkdLdENxc3JEVm1fN0VXQ1NRWXdNdUxMRXRBUTdvWXYyTFIzREc1RnlHbWtJQV9ZRlJ3VHpaN0lvT1A3VGpQdmRkYWdWaG9pcGNYQTd3aG05R2s3QTdnRWloMlpHcVRKTFpwaXczV3UzOHMtNUE4c1paS2pJRXFNRTExektFUDVONG92enlkLXgybnU3XzBUMUhRdmM?oc=5",
-      "date": "12/17 16:41",
-      "desc": "M&amp;A Update: Federal Court Decision In Allergan Control Battle Raises Serious Questions For New Takeover Technique&nbsp;&nbsp;Legal 500"
-    }
-  ]
+  "foreign": []
 }
