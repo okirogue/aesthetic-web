@@ -301,3 +301,45 @@
   .ps-card tbody td{padding:4px 5px;text-align:right;color:var(--sub)}
   .ps-card tbody td:first-child{text-align:left;font-weight:400}
   .ps-card tbody td.b{font-weight:800;color:var(--txt);font-size:12.5px}
+
+  /* ===== 리포트 탭: 시즌 × 기업 카드 + 펼침 상세 (2026-12-22) ===== */
+  .rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+  @media(max-width:860px){.rc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.rc-grid{grid-template-columns:1fr}}
+  .rc-card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--radius);padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer;min-width:0}
+  .rc-card:hover{border-color:#b8c2cc}
+  .rc-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .rc-card.on{background:#f6fbf2;box-shadow:0 0 0 2px var(--green) inset}
+  .rc-card.empty{opacity:.6}
+  .rc-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .rc-card .hd b{font-size:15.5px}
+  .rc-card .hd span{font-size:11px;color:var(--dim);white-space:nowrap}
+  .rc-card .tp{font-size:23px;font-weight:800;letter-spacing:-.4px;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .rc-card .tp small{font-size:11px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
+  .rc-card .kv{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--sub);padding:2px 0;font-variant-numeric:tabular-nums}
+  .rc-card .kv span:first-child{flex:1}
+  .rc-card .kv b{color:var(--txt);font-weight:800}
+  .rc-card .kv i{font-style:normal;font-size:10.5px;color:var(--dim);min-width:44px;text-align:right}
+  .rc-card .kv .up{color:var(--up)} .rc-card .kv .down{color:var(--down)}
+  .rc-card .pend{font-size:11.5px;color:var(--dim);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+  .rc-detail{background:#f4f6f8;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--radius);padding:12px 14px 14px;margin-bottom:10px}
+  .rc-dhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+  .rc-dhead b{font-size:16px;font-weight:800}
+  .rc-dhead b span{font-size:11.5px;font-weight:600;color:var(--dim);margin-left:4px}
+  .rc-dhead .chips{margin:0}
+  .rc-dhead button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:14px;padding:4px 11px;font-size:11.5px;color:var(--sub);cursor:pointer}
+  .rc-dhead button:hover{border-color:#b8c2cc;color:var(--txt)}
+  .rc-tbl{font-variant-numeric:tabular-nums}
+  .rc-tbl td i{font-style:normal;font-size:10.5px;color:var(--dim);margin-left:5px;font-weight:400}
+  .rc-tbl td.sel{background:#f6fbf2}
+  .rc-tbl tr.avg td{background:var(--panel2);font-weight:700}
+  /* 버즈 주차 선택 */
+  .bz-wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+  .bz-wbar .note{color:var(--dim);font-size:11px;margin-left:auto}
+  .bz-wnav{background:var(--panel);border:1px solid var(--line);border-radius:50%;width:28px;height:28px;font-size:11px;color:var(--sub);cursor:pointer;padding:0}
+  .bz-wnav:hover:not(:disabled){border-color:#b8c2cc;color:var(--txt)}
+  .bz-wnav:disabled{opacity:.35;cursor:default}
+  .bz-wsel{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--sub);padding:5px 10px;cursor:pointer;margin-left:6px}
+  .bz-wsel.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .bz-wsel.on option,.bz-wsel.on optgroup{background:#fff;color:var(--txt)}
+  .rep-trend-grid>div{min-width:0}
