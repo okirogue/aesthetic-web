@@ -17,10 +17,21 @@ async function loadReports(){
     repData=await r.json();
     repSeason=repSeasons().slice(-1)[0];   // 기본: 최신 시즌
     repListSeason=repData.reports.slice().sort((a,b)=>b.date.localeCompare(a.date))[0].season;   // 목록 기본 탭: 가장 최근 리포트의 분류
-    const f=repFocusPeriod(repSeason);
-    repPeriod=(/Earnings/i.test(repSeason)&&repNextQ(f))?repNextQ(f):f;  // 어닝 시즌=다음 분기 기본
+    repPeriod=repDefaultPeriod(repSeason);
+    if(typeof rcLoad==='function') await rcLoad();   // 피어 리포트 + 실적 발표일
     renderReports();
   }catch(e){document.getElementById('rep-list').innerHTML='<div class="na-msg">리포트 데이터를 불러오지 못했습니다</div>';}
+}
+function repDefaultPeriod(season){  // 어닝 시즌=다음 분기, 프리뷰 시즌=대상 분기
+  const f=repFocusPeriod(season);
+  return (/Earnings/i.test(season)&&repNextQ(f))?repNextQ(f):f;
+}
+function repHomeSeason(r){  // 목록 귀속 시즌: Update류·후속 리포트는 해당 분기 Earnings 시즌으로
+  const ss=repSeasons();
+  if(ss.includes(r.season)) return r.season;
+  if(r.est_season&&ss.includes(r.est_season)) return r.est_season;
+  const m=/(\d{2}Q[1-4])/.exec(r.season||''); const e=m?m[1]+' Earnings':null;
+  return e&&ss.includes(e)?e:r.season;
 }
 function repSeasons(){
   if(repData.seasons) return repData.seasons;
@@ -71,15 +82,16 @@ function repYears(){  // 당해년 + 2년
   return [`${y}E`,`${y+1}E`,`${y+2}E`];
 }
 function renderReports(){
-  renderRepCards();renderRepTrend();renderRepEst();renderRepList();
+  if(typeof renderRC==='function') renderRC();
+  else{renderRepCards();renderRepTrend();renderRepEst();renderRepList();}
   const n=document.getElementById('rep-note');
   if(n)n.textContent=`PDF 원문 + 부문별 매출 추정 · ${repData.updated} 기준 ${repData.reports.length}건 · 커버리지 ${new Set(repData.reports.map(r=>r.broker)).size}개사`;
 }
 
 /* ---- ① 요약 스트립 + 핵심 2패널 ---- */
 function renderRepCards(){
-  const seasons=repSeasons(), latest=seasons.slice(-1)[0];
-  const prev=seasons.length>1?seasons[seasons.length-2]:null;
+  const seasons=repSeasons(), latest=seasons.includes(repSeason)?repSeason:seasons.slice(-1)[0];
+  const si=seasons.indexOf(latest), prev=si>0?seasons[si-1]:null;
   const rs=repSeasonReports(latest), tps=rs.filter(r=>r.tp).map(r=>r.tp);
   const avg=tps.length?tps.reduce((a,b)=>a+b,0)/tps.length:null;
   const buy=rs.filter(r=>/buy|매수|overweight|비중확대/i.test(r.rating||'')).length;
@@ -87,7 +99,7 @@ function renderRepCards(){
   const q=/(\d)Q(\d{2})E/.exec(focus)||[];
   // 요약 스트립
   document.getElementById('rep-strip').innerHTML=
-    `<span>최신 시즌 <b>${latest}</b> · ${rs.length}개사</span>`+
+    `<span>${latest===seasons.slice(-1)[0]?'최신 시즌':'선택 시즌'} <b>${latest}</b> · ${rs.length}개사</span>`+
     (avg?`<span>평균 목표주가 <b class="lime">${Math.round(avg/10000)}만원</b> <i>(${Math.min(...tps)/10000}만~${Math.max(...tps)/10000}만)</i></span>`:'')+
     `<span>투자의견 <b>Buy ${buy}</b>${rs.length-buy?` <i>· 중립·기타 ${rs.length-buy}</i>`:' <i>· 전원 매수</i>'}</span>`+
     `<span><i>전체 ${repData.reports.length}건 · ${new Set(repData.reports.map(r=>r.broker)).size}개사 커버</i></span>`;
@@ -232,19 +244,18 @@ function renderRepTrend(){
 const repTotLabel={id:'repTot',afterDatasetsDraw(c){
   const{ctx}=c;ctx.save();ctx.font='700 10.5px Pretendard,sans-serif';ctx.fillStyle='#2b3138';ctx.textAlign='left';ctx.textBaseline='middle';
   const n=c.data.labels.length;
+  const tot=c.$repTot||[];
   for(let i=0;i<n;i++){
     let sum=0,mx=-1e9,my=null;
     c.data.datasets.forEach((ds,di)=>{const v=ds.data[i];if(v==null)return;sum+=v;
       const el=c.getDatasetMeta(di).data[i];if(el&&el.x>mx){mx=el.x;my=el.y;}});
-    if(sum>0&&my!=null)ctx.fillText(Math.round(sum).toLocaleString(),mx+6,my);
+    const lab=tot[i]!=null?tot[i]:sum;   // 막대 끝 숫자 = 리포트의 합산 매출
+    if(lab>0&&my!=null)ctx.fillText(Math.round(lab).toLocaleString(),mx+6,my);
   }ctx.restore();
 }};
 function setRepSeason(s){repSeason=s;renderRepEst();}
 function setRepPeriod(p){repPeriod=p;renderRepEst();}
 function renderRepEst(){
-  document.getElementById('rep-season-chips').innerHTML=
-    `<span class="chip-cap">발표 시즌</span>`+repSeasons().map(s=>
-    `<span class="filter-chip ${repSeason===s?'on':''}" onclick="setRepSeason('${s}')">${s}</span>`).join('');
   const periods=['2Q26E','3Q26E','4Q26E','2026E','2027E','2028E'];
   document.getElementById('rep-period-chips').innerHTML=
     `<span class="chip-cap">추정 기간</span>`+periods.map(p=>
@@ -264,18 +275,22 @@ function renderRepEst(){
   const rs=inSeason.filter(r=>r.est&&r.est[repPeriod]&&r.est[repPeriod].seg)
     .sort((a,b)=>(b.est[repPeriod].rev||0)-(a.est[repPeriod].rev||0));
   const ctx=document.getElementById('rep-est-chart');
-  ctx.parentElement.style.height=(rs.length*36+90)+'px';   // 증권사 수만큼 확보
+  ctx.parentElement.style.height=(rs.length*30+90)+'px';   // 증권사 수만큼 확보
   if(repChart)repChart.destroy();
   repChart=new Chart(ctx,{type:'bar',
     data:{labels:rs.map(r=>r.broker),
-      datasets:REP_SEG_ORDER.map(s=>({label:s,data:rs.map(r=>r.est[repPeriod].seg[s]||0),
+      datasets:REP_SEG_ORDER.map(s=>({label:s,data:rs.map(r=>Math.max(0,r.est[repPeriod].seg[s]||0)),   // 음수(연결조정)는 막대에서 제외
         backgroundColor:REP_SEG_COLORS[s],stack:'s',borderColor:'#fff',borderWidth:1}))},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:52}},
       plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:11},color:'#67707b'}},
-        tooltip:{callbacks:{label:c=>`${c.dataset.label} ${c.parsed.x.toLocaleString()}억`}}},
-      scales:{x:{stacked:true,ticks:{color:'#9aa4af',callback:v=>v.toLocaleString()+'억'},grid:{color:'#eef1f3'}},
+        tooltip:{callbacks:{label:c=>`${c.dataset.label} ${c.parsed.x.toLocaleString()}억`,
+          afterBody:items=>{const r=rs[items[0].dataIndex], e=r.est[repPeriod];
+            const neg=Object.entries(e.seg||{}).filter(([k,v])=>v<0).map(([k,v])=>`${k==='기타'?'기타·연결조정':k} ${Math.round(v).toLocaleString()}억 (막대 제외)`);
+            return [...neg,`합산 매출 ${_rN(e.rev)}억`];}}}},
+      scales:{x:{stacked:true,min:0,ticks:{color:'#9aa4af',callback:v=>v.toLocaleString()+'억'},grid:{color:'#eef1f3'}},
               y:{stacked:true,ticks:{color:'#67707b',font:{size:11},autoSkip:false},grid:{display:false}}}},
     plugins:[repTotLabel]});
+  repChart.$repTot=rs.map(r=>r.est[repPeriod].rev); repChart.update('none');
   // 표: 부문별 합산 + 내수/수출
   const all=inSeason.filter(r=>r.est&&r.est[repPeriod]).sort((a,b)=>(b.est[repPeriod].rev||0)-(a.est[repPeriod].rev||0));
   const segCell=r=>REP_SEG_ORDER.map(s=>{
@@ -303,14 +318,7 @@ function renderRepEst(){
 function setRepListSeason(s){repListSeason=s;renderRepList();}
 function setRepType(t){repType=(repType===t)?null:t;renderRepList();}
 function renderRepList(){
-  const seasons=repListSeasons().slice().reverse();
-  document.getElementById('rep-season-tabs').innerHTML=
-    seasons.map(s=>{
-      const n=repData.reports.filter(r=>r.season===s).length;
-      return `<span class="filter-chip ${repListSeason===s?'on':''}" onclick="setRepListSeason('${s}')">${s} <span class="chip-n">${n}</span></span>`;
-    }).join('')+
-    `<span class="filter-chip ${repListSeason===null?'on':''}" onclick="setRepListSeason(null)">전체 <span class="chip-n">${repData.reports.length}</span></span>`;
-  const pool=repData.reports.filter(r=>repListSeason===null||r.season===repListSeason);
+  const pool=repData.reports.filter(r=>repHomeSeason(r)===repSeason);
   const types=[...new Set(pool.map(r=>r.type))];
   if(repType!==null&&!types.includes(repType))repType=null;
   document.getElementById('rep-type-chips').innerHTML=types.length>1?
@@ -318,7 +326,7 @@ function renderRepList(){
     types.map(t=>`<span class="filter-chip ${repType===t?'on':''}" onclick="setRepType('${t}')">${t}</span>`).join(''):'';
   const rs=pool.filter(r=>repType===null||r.type===repType)
     .slice().sort((a,b)=>b.date.localeCompare(a.date));
-  document.getElementById('rep-cnt').textContent=(repListSeason||'전체')+' · '+rs.length+'건';
+  document.getElementById('rep-cnt').textContent=repSeason+' · '+rs.length+'건';
   document.getElementById('rep-list').innerHTML=rs.map(r=>
     `<div class="rep-item"><div class="top">`+
     `<span class="rep-broker">${r.broker}</span>`+

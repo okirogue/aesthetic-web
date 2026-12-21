@@ -12,26 +12,38 @@ async function loadInsights(){
     }else{ renderInsights(insightDoc); }   // 구버전(단일) 호환
   }catch(e){}
 }
-function isoWeekRange(w){ // '2026-W30' -> '7/20~7/26' (월~일)
-  const m=/^(\d{4})-W(\d{1,2})$/.exec(w); if(!m) return w;
+function isoWeekMon(w){ // '2026-W30' -> 그 주 월요일(UTC Date)
+  const m=/^(\d{4})-W(\d{1,2})$/.exec(w); if(!m) return null;
   const y=+m[1], wk=+m[2];
   const jan4=new Date(Date.UTC(y,0,4));
   const dow=jan4.getUTCDay()||7;
   const mon=new Date(jan4); mon.setUTCDate(jan4.getUTCDate()-dow+1+(wk-1)*7);
+  return mon;
+}
+function isoWeekRange(w){ // '2026-W30' -> '7/20~7/26' (월~일)
+  const mon=isoWeekMon(w); if(!mon) return w;
   const sun=new Date(mon); sun.setUTCDate(mon.getUTCDate()+6);
   const f=d=>`${d.getUTCMonth()+1}/${d.getUTCDate()}`;
   return `${f(mon)}~${f(sun)}`;
 }
 function renderInsightWeeks(){ renderBzWeeks(); }
-function renderBzWeeks(){ // 국내·해외 공용 주차 칩
+const BZ_RECENT=4;
+function renderBzWeeks(){ // 국내·해외 공용 주차 선택: 최근 4주 칩 + 이전 주차 목록(월별) + 좌우 이동
   const el=document.getElementById('bz-weeks'); if(!el) return;
   const set=new Set([...(insightDoc&&insightDoc.weeks?Object.keys(insightDoc.weeks):[]),...(typeof euDoc!=='undefined'&&euDoc&&euDoc.weeks?Object.keys(euDoc.weeks):[])]);
-  const weeks=[...set].sort().reverse(); const cur=insightWeek||euWeek;
-  el.innerHTML=weeks.map((w,i)=>{
-    const range=isoWeekRange(w);
-    const label=i===0?`이번주(${range})`:i===1?`지난주(${range})`:range;
-    return `<span class="filter-chip ${w===cur?'on':''}" onclick="setBzWeek('${w}')">${label}</span>`;
-  }).join('');
+  const weeks=[...set].sort().reverse(); const cur=insightWeek||euWeek; const idx=weeks.indexOf(cur);
+  const label=(w,i)=>{ const range=isoWeekRange(w); return i===0?`이번주(${range})`:i===1?`지난주(${range})`:range; };
+  const chip=(w,i)=>`<span class="filter-chip ${w===cur?'on':''}" onclick="setBzWeek('${w}')">${label(w,i)}</span>`;
+  const nav=(to,txt,ttl)=>`<button type="button" class="bz-wnav" title="${ttl}" aria-label="${ttl}" ${to?`onclick="setBzWeek('${to}')"`:'disabled'}>${txt}</button>`;
+  const older=weeks.slice(BZ_RECENT), groups=[];
+  older.forEach(w=>{ const mon=isoWeekMon(w); const g=mon?`${mon.getUTCFullYear()}년 ${mon.getUTCMonth()+1}월`:'기타';
+    if(!groups.length||groups[groups.length-1].g!==g) groups.push({g,ws:[]}); groups[groups.length-1].ws.push(w); });
+  const sel=older.length?`<select class="bz-wsel ${idx>=BZ_RECENT?'on':''}" aria-label="이전 주차 선택" onchange="if(this.value)setBzWeek(this.value)">`+
+    `<option value="">이전 주차 ${older.length}개</option>`+
+    groups.map(g=>`<optgroup label="${g.g}">${g.ws.map(w=>`<option value="${w}" ${w===cur?'selected':''}>${isoWeekRange(w)}</option>`).join('')}</optgroup>`).join('')+`</select>`:'';
+  el.innerHTML=nav(idx>=0&&idx<weeks.length-1?weeks[idx+1]:null,'◀','한 주 전')+
+    weeks.slice(0,BZ_RECENT).map(chip).join('')+
+    nav(idx>0?weeks[idx-1]:null,'▶','한 주 뒤')+sel;
 }
 function setBzWeek(w){
   insightWeek=w; bzOpen={};
