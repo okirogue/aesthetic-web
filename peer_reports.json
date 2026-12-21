@@ -35,9 +35,41 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=352451",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 501,
+     "rev": 1239
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 553,
+     "rev": 1364
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 606,
+     "rev": 1479
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2136,
+     "rev": 5248
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2789,
+     "rev": 6463
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1110841"
   },
   {
    "id": "d_키움20260707휴젤145020지나간저점",
@@ -50,9 +82,47 @@
    "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1783331489354.pdf&makeDt=2026.07.07",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 529,
+     "rev": 1330
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 597,
+     "rev": 1401
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 661,
+     "rev": 1550
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2264,
+     "rev": 5447
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2850,
+     "rev": 6562
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 3355,
+     "rev": 7629
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1110756"
   },
   {
    "id": "d_신한20260709에이피알2Q26또역대급매출",
@@ -65,9 +135,41 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=352480",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 1946,
+     "rev": 7880
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 1996,
+     "rev": 7798
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2583,
+     "rev": 10456
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 8048,
+     "rev": 32067
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 13882,
+     "rev": 53835
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1111606"
   },
   {
    "id": "hk_650600",
@@ -80,8 +182,46 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=650600",
    "rating": "Buy",
    "tp": 540000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 1800,
+     "rev": 7400
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 1960,
+     "rev": 7800
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2250,
+     "rev": 9100
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7466,
+     "rev": 30234
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 11450,
+     "rev": 45000
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 15000,
+     "rev": 58000
+    }
+   ],
+   "est_status": "done",
+   "fn": "1111538"
   },
   {
    "id": "hk_650604",
@@ -94,8 +234,34 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=650604",
    "rating": "매수",
    "tp": 560000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 1800,
+     "rev": 7540
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 2020,
+     "rev": 7930
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2570,
+     "rev": 10480
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7850,
+     "rev": 31880
+    }
+   ],
+   "est_status": "done",
+   "fn": "1111628"
   },
   {
    "id": "d_KB20260713에이피알278470남다른확장속도",
@@ -108,9 +274,47 @@
    "pdf": "http://rdata.kbsec.com/pdf_data/20260707133438513K.pdf",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 1830,
+     "rev": 7590
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 1960,
+     "rev": 8170
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2320,
+     "rev": 9280
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7640,
+     "rev": 30970
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 10310,
+     "rev": 40600
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 12440,
+     "rev": 48780
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1112336"
   },
   {
    "id": "d_신한20260714엘앤씨바이오가늠할수없는산업확장성",
@@ -123,9 +327,36 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=352587",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "rev": 368
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "rev": 472
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "rev": 502
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "rev": 1645
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "rev": 2473
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1112849"
   },
   {
    "id": "d_키움20260716클래시스214150신규대표집행임원선임방학숙제할시간",
@@ -138,9 +369,47 @@
    "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1784183507985.pdf&makeDt=2026.07.16",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 479,
+     "rev": 1084
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 583,
+     "rev": 1189
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 649,
+     "rev": 1337
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2082,
+     "rev": 4482
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2832,
+     "rev": 5957
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 3668,
+     "rev": 7554
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1113500"
   },
   {
    "id": "d_신한20260731클래시스연초기대대비더딘성장",
@@ -153,9 +422,41 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=352964",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "추정",
+     "op": 460,
+     "rev": 1058
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 555,
+     "rev": 1182
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 619,
+     "rev": 1294
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2006,
+     "rev": 4405
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2496,
+     "rev": 5325
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1118301"
   },
   {
    "id": "d_KB20260806에이피알278470비용은일시적성장은구조적",
@@ -168,9 +469,47 @@
    "pdf": "http://rdata.kbsec.com/pdf_data/20260804170511583K.pdf",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 1910,
+     "rev": 7680
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 2030,
+     "rev": 7970
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2410,
+     "rev": 9500
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7870,
+     "rev": 31080
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 11980,
+     "rev": 46700
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 15760,
+     "rev": 59850
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1120434"
   },
   {
    "id": "d_신한20260806APRSolidresultsstrong2Houtlook",
@@ -184,7 +523,7 @@
    "rating": null,
    "tp": null,
    "est": [],
-   "est_status": "pending",
+   "est_status": "na",
    "src": "direct"
   },
   {
@@ -198,9 +537,46 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=353143",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 1906,
+     "rev": 7675
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 1996,
+     "rev": 7798
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2481,
+     "rev": 10043
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7905,
+     "rev": 31450
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 13225,
+     "rev": 51245
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "rev": 74306
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1120610"
   },
   {
    "id": "hk_651508",
@@ -213,8 +589,40 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=651508",
    "rating": "Buy",
    "tp": 550000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 1910,
+     "rev": 7680
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 2040,
+     "rev": 7810
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 2240,
+     "rev": 9120
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 7710,
+     "rev": 30540
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 11460,
+     "rev": 45180
+    }
+   ],
+   "est_status": "done",
+   "fn": "1120533"
   },
   {
    "id": "d_KB20260807휴젤145020중국이받치고미국이이끈다",
@@ -227,9 +635,47 @@
    "pdf": "http://rdata.kbsec.com/pdf_data/20260806133444170K.pdf",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 560,
+     "rev": 1379
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 560,
+     "rev": 1386
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 630,
+     "rev": 1551
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2220,
+     "rev": 5482
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 3040,
+     "rev": 6896
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 4180,
+     "rev": 8690
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1121212"
   },
   {
    "id": "d_신한20260807휴젤중국호조가이끈어닝서프라이즈",
@@ -242,9 +688,41 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=353190",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 560,
+     "rev": 1379
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 571,
+     "rev": 1403
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 579,
+     "rev": 1476
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2186,
+     "rev": 5424
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2897,
+     "rev": 6780
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1121094"
   },
   {
    "id": "d_키움20260807휴젤145020깔끔하잖아숫자로도기술적으로도",
@@ -257,9 +735,47 @@
    "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1786019635953.pdf&makeDt=2026.08.07",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 560,
+     "rev": 1379
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 602,
+     "rev": 1431
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 672,
+     "rev": 1590
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2310,
+     "rev": 5566
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2963,
+     "rev": 6692
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 3460,
+     "rev": 7749
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1120977"
   },
   {
    "id": "hk_651547",
@@ -272,8 +788,45 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=651547",
    "rating": "매수",
    "tp": 380000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 560,
+     "rev": 1379
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 570,
+     "rev": 1391
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 717,
+     "rev": 1596
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2324,
+     "rev": 5533
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2876,
+     "rev": 6670
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "rev": 7820
+    }
+   ],
+   "est_status": "done",
+   "fn": "1121148"
   },
   {
    "id": "d_키움20260813클래시스214150가이던스하향조정과함께먼길가는중",
@@ -286,9 +839,47 @@
    "pdf": "https://bbn.kiwoom.com/research/SPdfFileView?rMenuGb=CR&attaFile=1786542243071.pdf&makeDt=2026.08.13",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 439,
+     "rev": 1055
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 504,
+     "rev": 1124
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 548,
+     "rev": 1234
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1863,
+     "rev": 4285
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2468,
+     "rev": 5525
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 3382,
+     "rev": 7243
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1122977"
   },
   {
    "id": "hk_651648",
@@ -301,8 +892,39 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=651648",
    "rating": "Buy",
    "tp": 67000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 439,
+     "rev": 1055
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 597,
+     "rev": 1212
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "rev": 1313
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 2084,
+     "rev": 4452
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2690,
+     "rev": 5382
+    }
+   ],
+   "est_status": "done",
+   "fn": "1123133"
   },
   {
    "id": "hk_651668",
@@ -315,8 +937,46 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=651668",
    "rating": "Buy",
    "tp": 60000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 439,
+     "rev": 1055
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 475,
+     "rev": 1136
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 593,
+     "rev": 1367
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1880,
+     "rev": 4430
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2627,
+     "rev": 5785
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 3400,
+     "rev": 7450
+    }
+   ],
+   "est_status": "done",
+   "fn": "1122974"
   },
   {
    "id": "hk_651765",
@@ -329,8 +989,46 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=651765",
    "rating": "Buy",
    "tp": 50000,
-   "est": [],
-   "est_status": "pending"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 439,
+     "rev": 1055
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 470,
+     "rev": 1112
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 519,
+     "rev": 1264
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1800,
+     "rev": 4303
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2210,
+     "rev": 5200
+    },
+    {
+     "p": "FY28",
+     "k": "추정",
+     "op": 2590,
+     "rev": 6000
+    }
+   ],
+   "est_status": "done",
+   "fn": "1124038"
   },
   {
    "id": "d_KB20260826원전201080APR1400미국진출가능할까",
@@ -344,7 +1042,7 @@
    "rating": null,
    "tp": null,
    "est": [],
-   "est_status": "pending",
+   "est_status": "na",
    "src": "direct"
   },
   {
@@ -358,9 +1056,41 @@
    "pdf": "https://bbs2.shinhansec.com/board/message/file.pdf.do?attachmentId=353569",
    "rating": null,
    "tp": null,
-   "est": [],
-   "est_status": "pending",
-   "src": "direct"
+   "est": [
+    {
+     "p": "2Q26",
+     "k": "실제",
+     "op": 439,
+     "rev": 1055
+    },
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 471,
+     "rev": 1118
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 559,
+     "rev": 1265
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 1841,
+     "rev": 4309
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "op": 2520,
+     "rev": 5513
+    }
+   ],
+   "est_status": "done",
+   "src": "direct",
+   "fn": "1127076"
   },
   {
    "id": "fn_1127951",
@@ -430,8 +1160,20 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 45000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 43,
+     "rev": 370
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "rev": 1381
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1128142"
   },
@@ -493,7 +1235,7 @@
    "rating": null,
    "tp": null,
    "est": [],
-   "est_status": "pending",
+   "est_status": "na",
    "src": "fnguide",
    "fn": "1130836"
   },
@@ -1005,8 +1747,15 @@
    "pdf": "https://consensus.hankyung.com/analysis/downpdf?report_idx=652614",
    "rating": "투자의견없음",
    "tp": null,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "FY26",
+     "k": "추정",
+     "op": 146,
+     "rev": 1373
+    }
+   ],
+   "est_status": "done",
    "fn": "1134350"
   },
   {
@@ -1505,8 +2254,20 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 45000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "추정",
+     "op": 43,
+     "rev": 370
+    },
+    {
+     "p": "FY26",
+     "k": "추정",
+     "rev": 1381
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1137747"
   },
@@ -5564,8 +6325,49 @@
    "pdf": null,
    "rating": "BUY",
    "tp": 27000,
-   "est": [],
-   "est_status": "pending",
+   "est": [
+    {
+     "p": "3Q26",
+     "k": "실제",
+     "op": 12,
+     "rev": 352
+    },
+    {
+     "p": "4Q26",
+     "k": "추정",
+     "op": 33,
+     "rev": 371
+    },
+    {
+     "p": "1Q27",
+     "k": "추정",
+     "op": 46,
+     "rev": 420
+    },
+    {
+     "p": "2Q27",
+     "k": "추정",
+     "op": 50,
+     "rev": 416
+    },
+    {
+     "p": "3Q27",
+     "k": "추정",
+     "op": 52,
+     "rev": 435
+    },
+    {
+     "p": "FY26",
+     "k": "실제",
+     "rev": 1363
+    },
+    {
+     "p": "FY27",
+     "k": "추정",
+     "rev": 1641
+    }
+   ],
+   "est_status": "done",
    "src": "fnguide",
    "fn": "1157504"
   },
