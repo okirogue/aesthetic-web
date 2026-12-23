@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 19:12",
+  "updated": "2026-12-23 19:22",
   "domestic": [
     {
       "co": "파마리서치",
@@ -63,13 +63,6 @@
       "link": "https://www.medicopharma.co.kr/news/articleView.html?idxno=71039",
       "date": "12/22 10:36",
       "desc": "파마리서치가 주요 미용의료 제품의 임상 활용 사례를 중심으로 의료진과 학술 교류를 이어가고 있다. 22일 파마리서치는 지난 19일 서울 강남구 웨스틴 서울 파르나스에서 '2026 제5회 아트 심포지엄(ART SYMPOSIUM)'을..."
-    },
-    {
-      "co": "파마리서치",
-      "title": "파마리서치, '제5회 아트 심포지엄' 개최…에스테틱 제품 임상 지견 공...",
-      "link": "https://www.asiatime.co.kr/article/20261222500107",
-      "date": "12/22 10:18",
-      "desc": "주요 에스테틱 제품 관련 학술 강의 진행 제품별 임상 활용 사례와 시술 노하우 공유 내년에도 국내외 의료진과 학술 교류 지속 [아시아타임즈=김지수 기자] 파마리서치가 주요 에스테틱 제품의 임상적 근거와 시술..."
     },
     {
       "co": "휴젤",
@@ -255,6 +248,13 @@
     },
     {
       "co": "에이피알",
+      "title": "[Weekly 뷰티] 무신사 뷰티·에이피알·CJ올리브영·아모레퍼시픽·코스...",
+      "link": "https://www.startuptoday.co.kr/news/articleView.html?idxno=822668",
+      "date": "12/22 10:42",
+      "desc": "■ 에이피알, 라스베이거스에 리프팅 장비 '맥스트리' 첫선 에이피알이 내년 1월 미국 라스베이거스에서 열리는 IT·가전 전시회 'CES 2027'에 참가한다고 22일 밝혔다. 2024년부터 4년 연속 참가다. 이번에는 미용 의료기기..."
+    },
+    {
+      "co": "에이피알",
       "title": "에이피알, 4년 연속 CES 참가…'맥스트리' 글로벌 첫선",
       "link": "https://www.cstimes.com/news/articleView.html?idxno=732908",
       "date": "12/22 10:42",
@@ -266,13 +266,6 @@
       "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612221021006350353",
       "date": "12/22 10:42",
       "desc": "▲에이피알, CES 2027서 미용 의료기기 ‘맥스트리’ 해외 첫 공개 에이피알이 내년 1월 미국 라스베이거스에서 열리는 ‘CES 2027’에서 미용 의료기기 ‘메디큐브 맥스트리’를 해외에 처음 공개한다. CES 참가는 2024년..."
-    },
-    {
-      "co": "에이피알",
-      "title": "[Weekly 뷰티] 무신사 뷰티·에이피알·CJ올리브영·아모레퍼시픽·코스...",
-      "link": "https://www.startuptoday.co.kr/news/articleView.html?idxno=822668",
-      "date": "12/22 10:42",
-      "desc": "■ 에이피알, 라스베이거스에 리프팅 장비 '맥스트리' 첫선 에이피알이 내년 1월 미국 라스베이거스에서 열리는 IT·가전 전시회 'CES 2027'에 참가한다고 22일 밝혔다. 2024년부터 4년 연속 참가다. 이번에는 미용 의료기기..."
     },
     {
       "co": "엘앤씨바이오",
@@ -381,17 +374,17 @@
     },
     {
       "co": "엘앤씨바이오",
-      "title": "엘앤씨바이오, ECM-고분자 교차결합 기술력 입증…SCI급 국제학술지 논...",
-      "link": "http://www.newsprime.co.kr/news/article.html?no=760267",
-      "date": "12/22 11:10",
-      "desc": "글로벌 세포외기질(ECM) 플랫폼 기업 엘앤씨바이오(290650)는 인체 피부 ECM 기반 의료기기 메가누보(MegaNuovo)와 메가큐어(MegaCure)에 관한 연구논문이 국제학술지 'Materials &amp; Design'에 게재됐다고 22일 밝혔다. 이번 연구는..."
-    },
-    {
-      "co": "엘앤씨바이오",
       "title": "환자 36명 중 86% 상처 폐쇄·개선 … 엘앤씨바이오, ECM 의료기기 기술...",
       "link": "https://biz.newdaily.co.kr/site/data/html/2026/12/22/2026122250141.html",
       "date": "12/22 11:10",
       "desc": "뉴데일리 성재용 기자 = 엘앤씨바이오가 인체 피부 세포외기질(ECM) 기반 의료기기의 조직재건 연구성과를 공개했다. 기존 인체조직 이식재에 이어 고분자 교차결합 의료기기로 제품군을 확대한다. 엘앤씨바이오는..."
+    },
+    {
+      "co": "엘앤씨바이오",
+      "title": "엘앤씨바이오, ECM-고분자 교차결합 기술력 입증…SCI급 국제학술지 논...",
+      "link": "http://www.newsprime.co.kr/news/article.html?no=760267",
+      "date": "12/22 11:10",
+      "desc": "글로벌 세포외기질(ECM) 플랫폼 기업 엘앤씨바이오(290650)는 인체 피부 ECM 기반 의료기기 메가누보(MegaNuovo)와 메가큐어(MegaCure)에 관한 연구논문이 국제학술지 'Materials &amp; Design'에 게재됐다고 22일 밝혔다. 이번 연구는..."
     },
     {
       "co": "엘앤씨바이오",
@@ -448,13 +441,5 @@
       "desc": "나야의원이 한스바이오메드의 실리프팅 브랜드 민트리프트(MINT Lift)와 hADM 제품 셀르디엠(CellREDM™)을 동시에 도입하고, 환자별 얼굴 구조와 피부 상태를 고려한 진료 범위를 확대한다고 전했다. 민트리프트는 안면..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "Galderma opens third Global Capability Center in London alongside UK & Ireland offices - marketscreener.com",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORFEtejdjV2RXQXQ1ekY1U082emd2ZmJlYm9odmRoR2Q4b1ZKQTRlWlU5ZFlLX0ZkT2FPYzZXQklDTVJyRms1R3FqWlZzVDVydnF3RHRRbHlUQ0UzU0lnT0pQWU96bzI4Tkk2ZTl0OTRjWUV0WWdSUWdhSDNsNktmQ3YyOGQ2ZmdpX3EwY25iVDQ4T1RTQW9BUkgyTlQ3NkpmZ0xreG1McFE3QmpwT2dlSFNKc1JkNTE3SkY0eEdmRFZfNjBFamszeXRyQ1dCcEVIUlUw?oc=5",
-      "date": "12/22 10:13",
-      "desc": "Galderma opens third Global Capability Center in London alongside UK & Ireland offices&nbsp;&nbsp;marketscreener.com"
-    }
-  ]
+  "foreign": []
 }
