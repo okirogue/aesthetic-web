@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 18:21",
+  "updated": "2026-12-23 18:32",
   "domestic": [
     {
       "co": "파마리서치",
@@ -269,13 +269,6 @@
     },
     {
       "co": "에이피알",
-      "title": "[Weekly 뷰티] 무신사 뷰티·에이피알·CJ올리브영·아모레퍼시픽·코스...",
-      "link": "https://www.startuptoday.co.kr/news/articleView.html?idxno=822668",
-      "date": "12/22 10:42",
-      "desc": "■ 에이피알, 라스베이거스에 리프팅 장비 '맥스트리' 첫선 에이피알이 내년 1월 미국 라스베이거스에서 열리는 IT·가전 전시회 'CES 2027'에 참가한다고 22일 밝혔다. 2024년부터 4년 연속 참가다. 이번에는 미용 의료기기..."
-    },
-    {
-      "co": "에이피알",
       "title": "에이피알, 4년 연속 CES 참가…'맥스트리' 글로벌 첫선",
       "link": "https://www.cstimes.com/news/articleView.html?idxno=732908",
       "date": "12/22 10:42",
@@ -287,6 +280,13 @@
       "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612221021006350353",
       "date": "12/22 10:42",
       "desc": "▲에이피알, CES 2027서 미용 의료기기 ‘맥스트리’ 해외 첫 공개 에이피알이 내년 1월 미국 라스베이거스에서 열리는 ‘CES 2027’에서 미용 의료기기 ‘메디큐브 맥스트리’를 해외에 처음 공개한다. CES 참가는 2024년..."
+    },
+    {
+      "co": "에이피알",
+      "title": "[Weekly 뷰티] 무신사 뷰티·에이피알·CJ올리브영·아모레퍼시픽·코스...",
+      "link": "https://www.startuptoday.co.kr/news/articleView.html?idxno=822668",
+      "date": "12/22 10:42",
+      "desc": "■ 에이피알, 라스베이거스에 리프팅 장비 '맥스트리' 첫선 에이피알이 내년 1월 미국 라스베이거스에서 열리는 IT·가전 전시회 'CES 2027'에 참가한다고 22일 밝혔다. 2024년부터 4년 연속 참가다. 이번에는 미용 의료기기..."
     },
     {
       "co": "엘앤씨바이오",
@@ -462,13 +462,5 @@
       "desc": "나야의원이 한스바이오메드의 실리프팅 브랜드 민트리프트(MINT Lift)와 hADM 제품 셀르디엠(CellREDM™)을 동시에 도입하고, 환자별 얼굴 구조와 피부 상태를 고려한 진료 범위를 확대한다고 전했다. 민트리프트는 안면..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "Galderma opens third Global Capability Center in London alongside UK & Ireland offices - marketscreener.com",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORFEtejdjV2RXQXQ1ekY1U082emd2ZmJlYm9odmRoR2Q4b1ZKQTRlWlU5ZFlLX0ZkT2FPYzZXQklDTVJyRms1R3FqWlZzVDVydnF3RHRRbHlUQ0UzU0lnT0pQWU96bzI4Tkk2ZTl0OTRjWUV0WWdSUWdhSDNsNktmQ3YyOGQ2ZmdpX3EwY25iVDQ4T1RTQW9BUkgyTlQ3NkpmZ0xreG1McFE3QmpwT2dlSFNKc1JkNTE3SkY0eEdmRFZfNjBFamszeXRyQ1dCcEVIUlUw?oc=5",
-      "date": "12/22 10:13",
-      "desc": "Galderma opens third Global Capability Center in London alongside UK & Ireland offices&nbsp;&nbsp;marketscreener.com"
-    }
-  ]
+  "foreign": []
 }
