@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 16:25",
+  "updated": "2026-12-24 16:36",
   "domestic": [
     {
       "co": "파마리서치",
@@ -105,6 +105,13 @@
       "link": "https://www.theguru.co.kr/news/article.html?no=111433",
       "date": "12/23 08:12",
       "desc": "얼굴·바디 겸용 기기 美 플랫폼 리볼브 입점…499달러 c-PDRN 화장품과 병용 시너지 부각…MZ세대 접점↑  파마리서치 더마코스메틱 브랜드 리쥬란 코스메틱(REJURAN COSMETICS)이 미국 홈뷰티 디바이스 시장에 출사표를..."
+    },
+    {
+      "co": "휴젤",
+      "title": "[바이오 브리핑] JW중외제약, 대원제약, 휴젤",
+      "link": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5099223",
+      "date": "12/24 16:30",
+      "desc": "◇휴젤 웰라쥬, 올리브영과 '해리포터' 협업 에디션 출시 휴젤은 클리니컬 코스메틱 브랜드 '웰라쥬'가 올리브영과 손잡고 '해리포터 콜라보 에디션'을 선보인다고 24일 밝혔다. 올리브영과 워너브러더스 글로벌 컨슈머..."
     },
     {
       "co": "휴젤",
@@ -337,13 +344,5 @@
       "desc": "아비크의원 임승규 원장 아비크의원이 한스바이오메드의 실리프팅 브랜드 '민트리프트'와 hADM 제품 '셀르디엠'을 도입하며 진료 영역을 확대한다고 전했다. 민트리프트는 PDO 소재의 실리프팅 제품이다. 특허받은 몰딩..."
     }
   ],
-  "foreign": [
-    {
-      "co": "Galderma",
-      "title": "Galderma Updates Product Information for Cetaphil Salicylic Acid Acne Moisturizer - GeneOnline",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbG9hdXNXMDlQSmh2VlNsSXRpSXRSUEs3TVY2cHhKUkJPdU1DVXIzSnRHVVdqTldvMENXMzJlZmhBUXM2Y0pNc0JpQWQzSjBQczFWV0ZvMnB5QlBoVXVyVGx5NHo5U2lRcUFYZ3hoeTVnRTRvNUIxbU50OWk3SVNpazdYYkpUTm5JUHJiSW5HT3dSYWgzbVRjQ2pMOXQwblJFTTh5NkhPeWpKby10T2c?oc=5",
-      "date": "12/24 04:51",
-      "desc": "Galderma Updates Product Information for Cetaphil Salicylic Acid Acne Moisturizer&nbsp;&nbsp;GeneOnline"
-    }
-  ]
+  "foreign": []
 }
